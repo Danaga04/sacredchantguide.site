@@ -3,397 +3,199 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>The Holy See — Your Divine Journey</title>
+<title>Your Divine Journey</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+/* Palette (Vatican): brown rgb(118,94,50) · cream rgb(232,226,209) · sky rgb(164,190,207) · mist rgb(240,250,250) */
+:root{
+  --brown:118,94,50; --brown-dk:84,66,34; --cream:232,226,209; --sky:164,190,207; --mist:240,250,250;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:rgb(var(--sky))}
+body{font-family:var(--sans);color:#111;-webkit-font-smoothing:antialiased}
 
-html, body {
-  height: 100%;
-  overflow: hidden;
-  background: linear-gradient(355deg, rgb(240, 250, 250) 15%, rgb(164, 190, 207) 70%);
-}
+.app{position:fixed;top:0;left:0;right:0;width:100%;height:100vh;height:100dvh;height:var(--vvh,100dvh);
+  margin:0 auto;overflow:hidden;background:#000}
+@media (min-width:761px){.app{max-width:430px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 0 50px rgba(30,50,70,.35)}
+  body{background:linear-gradient(355deg,rgb(var(--mist)) 15%,rgb(var(--sky)) 70%)}}
 
-body {
-  font-family: 'Inter', sans-serif;
-  color: #1a1a2e;
-  -webkit-font-smoothing: antialiased;
-}
+html.kb-open .hud,html.kb-open .strip,html.kb-open .speaking,html.kb-open .mute{display:none}
+html.kb-open .panel{max-height:100%}
+html.kb-open .fade-low{height:100%}
 
-/* ── Vatican Header ── */
-header.va-header {
-  background: #fff;
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 100;
-  box-shadow: 0 0 3px 0 rgba(73, 73, 73, 0.31);
-}
+/* full-screen video */
+.stage{position:absolute;inset:0;z-index:0;background:#000;container-type:size;overflow:hidden}
+.vwrap{position:absolute;inset:0;opacity:0;transition:opacity .4s ease;pointer-events:none;z-index:0}
+.vwrap.on{opacity:1;z-index:1}
+/* the 9:16 player is scaled to cover the whole screen (like object-fit:cover) */
+.vwrap vturb-smartplayer{display:block!important;position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;
+  width:max(100cqw,calc(100cqh * 9 / 16))!important;max-width:none!important;height:auto!important}
+.vwrap video{object-fit:cover!important}
 
-.container {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 0 15px;
-  width: 100%;
-}
+/* soft fades so text reads over the video */
+.fade-top{position:absolute;top:0;left:0;right:0;height:165px;z-index:2;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(var(--mist),.85),rgba(var(--mist),.45) 55%,rgba(var(--mist),0))}
+.fade-low{position:absolute;left:0;right:0;bottom:0;height:46%;z-index:2;pointer-events:none;
+  background:linear-gradient(to top,rgba(var(--mist),.9) 0%,rgba(var(--mist),.72) 45%,rgba(var(--mist),0))}
 
-.upper-header {
-  display: flex;
-  align-items: center;
-  height: 54px;
-}
+.bar{position:absolute;top:0;left:0;right:0;height:4px;background:rgba(var(--cream),.8);z-index:9}
+.bar span{display:block;height:100%;width:0;background:rgb(var(--brown));transition:width .35s ease}
 
-.header-col-left {
-  flex: 0 0 41.666%; max-width: 41.666%;
-  display: flex; align-items: center;
-}
+/* top HUD */
+.hud{position:absolute;top:0;left:0;right:0;z-index:5;padding:14px 58px 0;text-align:center;opacity:0;transition:opacity .4s;pointer-events:none}
+.hud.on{opacity:1}
+.hello{font-family:var(--serif);font-style:italic;font-weight:600;font-size:17px;color:rgb(var(--brown-dk))}
+.bal-label{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgb(var(--brown));margin-top:2px}
+.bal-value{font-family:var(--serif);font-size:31px;font-weight:700;line-height:1.05;color:#111;animation:breathe 1.8s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.65}}
+.bal-value.bump{animation:bump .9s ease}
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.16);color:rgb(var(--brown))}100%{transform:scale(1)}}
+.energy-row{display:flex;justify-content:space-between;font-size:9.5px;font-style:italic;color:#333;margin:6px 0 3px}
+.energy-track{height:5px;border-radius:5px;overflow:hidden;background:rgba(var(--cream),.9);border:1px solid rgba(var(--brown),.35)}
+.energy-fill{height:100%;width:0;background:linear-gradient(90deg,rgb(var(--brown-dk)),rgb(var(--brown)));transition:width .5s}
 
-.header-col-center {
-  flex: 0 0 16.666%; max-width: 16.666%;
-  display: flex; justify-content: center; align-items: center;
-}
+/* unlocked badges, side column */
+.strip{position:absolute;left:10px;top:150px;z-index:5;display:flex;flex-direction:column;gap:6px}
+.strip .thumb{width:32px;height:32px;border-radius:50%;overflow:hidden;border:2px solid #fff;
+  box-shadow:0 0 0 1px rgb(var(--brown)),0 3px 10px rgba(0,0,0,.35);animation:pop .35s ease}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
 
-.header-col-right {
-  flex: 0 0 41.666%; max-width: 41.666%;
-  display: flex; align-items: center; justify-content: flex-end; gap: 10px;
-}
+.mute{position:absolute;right:12px;top:12px;z-index:8;width:38px;height:38px;border:none;border-radius:50%;
+  background:rgba(255,255,255,.85);color:rgb(var(--brown));font-size:16px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 
-header h1 {
-  margin: 3px 3px 10px 0; padding: 0;
-  font-size: 32px; line-height: 1;
-}
+.speaking{position:absolute;left:0;right:0;bottom:22px;z-index:6;text-align:center;font-size:10.5px;font-weight:600;
+  letter-spacing:2px;text-transform:uppercase;color:rgb(var(--brown))}
+.speaking i{display:inline-block;width:5px;height:5px;margin-left:3px;border-radius:50%;background:rgb(var(--brown));animation:dot 1.2s infinite}
+.speaking i:nth-child(2){animation-delay:.2s}.speaking i:nth-child(3){animation-delay:.4s}
+@keyframes dot{0%,100%{opacity:.25}50%{opacity:1}}
+body.noSpeak .speaking{display:none}
 
-header h1 a {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 32px; font-weight: 500;
-  color: #000; text-decoration: none;
-}
+/* bottom content over the video */
+.panel{position:absolute;left:0;right:0;bottom:0;z-index:6;max-height:74%;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:0 16px calc(18px + env(safe-area-inset-bottom));text-align:center}
+.screen{display:none}.screen.active{display:block}
+.revealable{transition:opacity .45s ease,transform .45s ease}
+body.waiting .revealable{opacity:0;transform:translateY(12px);pointer-events:none}
 
-header h1 a i { font-style: italic; font-weight: 500; }
-header h1 a .text-uppercase { text-transform: uppercase; }
-header h1 a b { font-weight: 700; }
+.lead{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.25;margin-bottom:12px;text-shadow:0 0 12px rgba(255,255,255,.9),0 0 3px #fff}
+.lead .big{font-style:italic;color:rgb(var(--brown-dk))}
+.field{width:100%;font-family:var(--sans);font-size:18px;font-weight:600;text-align:center;padding:13px 12px;margin-bottom:10px;
+  border:2px solid rgb(var(--brown));border-radius:6px;background:#fff;color:#111;outline:none}
+.field:focus{box-shadow:0 0 0 4px rgba(var(--brown),.15)}
+.cta{width:100%;font-family:var(--sans);font-size:15px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  padding:16px 20px;border:none;border-radius:6px;cursor:pointer;color:#fff;
+  background:linear-gradient(180deg,rgb(140,114,68),rgb(var(--brown)));box-shadow:0 4px 0 rgb(var(--brown-dk)),0 8px 20px rgba(var(--brown),.25)}
+.cta:active{transform:translateY(2px);box-shadow:0 2px 0 rgb(var(--brown-dk))}
 
-.conteiner-logo img {
-  height: 75px; width: auto; opacity: 0.3;
-}
+.vow{background:rgba(255,255,255,.88);border:1px solid rgba(var(--brown),.4);border-left:4px solid rgb(var(--brown));
+  border-radius:6px;padding:15px 14px;margin-bottom:12px;animation:halo 2.2s ease-in-out infinite}
+@keyframes halo{0%,100%{box-shadow:0 0 14px rgba(var(--brown),.15)}50%{box-shadow:0 0 30px rgba(var(--brown),.35)}}
+.vow .phrase{font-family:var(--serif);font-size:24px;font-weight:700;font-style:italic;line-height:1.2;margin:8px 0;color:rgb(var(--brown-dk))}
+.vow .note{font-size:13px;color:#444}
 
-#language {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 17px; font-weight: 700; color: #000;
-  text-transform: uppercase; cursor: pointer;
-  display: flex; align-items: center; gap: 4px; white-space: nowrap;
-}
+.tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;margin-bottom:8px;
+  border-radius:30px;background:rgb(var(--cream));color:rgb(var(--brown-dk));border:1px solid rgba(var(--brown),.4)}
+.question{font-family:var(--serif);font-size:23px;font-weight:700;line-height:1.2;margin-bottom:12px;text-shadow:0 0 12px rgba(255,255,255,.9),0 0 3px #fff}
+.options{display:flex;flex-direction:column;gap:8px}
+.opt{font-family:var(--sans);font-size:15px;font-weight:600;line-height:1.25;text-align:left;padding:13px 15px;cursor:pointer;
+  border:none;border-radius:6px;color:#fff;background:linear-gradient(180deg,rgb(140,114,68),rgb(var(--brown)));box-shadow:0 3px 0 rgb(var(--brown-dk))}
+.opt:active{transform:translateY(2px);box-shadow:0 1px 0 rgb(var(--brown-dk))}
 
-#language svg { width: 10px; height: 10px; }
+.lt{font-family:var(--serif);font-size:22px;font-weight:700;line-height:1.2;margin-bottom:10px;text-shadow:0 0 12px rgba(255,255,255,.9),0 0 3px #fff}
+.load-status{font-size:14px;font-weight:600;min-height:20px;margin-bottom:9px;color:#333}
+.load-track{height:12px;border-radius:8px;overflow:hidden;background:rgb(var(--cream));border:1px solid rgba(var(--brown),.45)}
+.load-fill{height:100%;width:0;background:linear-gradient(90deg,rgb(var(--brown-dk)),rgb(var(--brown)));transition:width .2s linear}
+.load-pct{font-family:var(--serif);font-size:32px;font-weight:700;margin:6px 0 4px}
 
-.va-icon-search { cursor: pointer; display: flex; align-items: center; }
-.va-icon-search svg { width: 27px; height: 27px; fill: #000; }
+/* entry gate */
+.gate{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;
+  text-align:center;background:linear-gradient(355deg,rgb(var(--mist)) 15%,rgb(var(--sky)) 70%)}
+.gate .mark{font-family:var(--serif);font-size:68px;line-height:1;color:rgb(var(--brown))}
+.gate-t{font-family:var(--serif);font-size:28px;font-weight:600;line-height:1.2}
+.gate-t i{color:rgb(var(--brown-dk))}
+.gate-btn{font-family:var(--sans);font-size:16px;font-weight:700;letter-spacing:2px;padding:17px 34px;border:none;border-radius:6px;cursor:pointer;
+  color:#fff;background:linear-gradient(180deg,rgb(140,114,68),rgb(var(--brown)));box-shadow:0 5px 0 rgb(var(--brown-dk))}
+.gate-s{font-size:13px;color:#444}
 
-.navbar-toggler {
-  display: flex; flex-direction: column; gap: 5px;
-  cursor: pointer; background: none; border: none; padding: 6px 2px;
-}
-
-.navbar-toggler .bar { display: block; width: 34px; height: 4px; background: #000; }
-
-.header-spacer { height: 54px; }
-
-/* ── App container (mobile-first, centered on desktop) ── */
-.app {
-  position: fixed; top: 54px; left: 0; right: 0; bottom: 0;
-  width: 100%; margin: 0 auto; overflow: hidden;
-  background: linear-gradient(355deg, rgb(240, 250, 250) 15%, rgb(164, 190, 207) 70%);
-}
-
-@media (min-width: 761px) {
-  .app { max-width: 430px; border-radius: 0 0 18px 18px; box-shadow: 0 4px 30px rgba(0,0,0,.12); }
-}
-
-/* ── Video background ── */
-.stage { position: absolute; inset: 0; z-index: 0; }
-.stage iframe, .stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: none; }
-
-/* ── Gradient scrims for text legibility ── */
-.scrim-top {
-  position: absolute; top: 0; left: 0; right: 0; height: 160px; z-index: 2; pointer-events: none;
-  background: linear-gradient(to bottom, rgba(240,250,250,.95), rgba(200,220,230,.6) 55%, transparent);
-}
-.scrim-bottom {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 72%; z-index: 2; pointer-events: none;
-  background: linear-gradient(to top, rgba(240,250,250,.97) 38%, rgba(220,235,240,.85) 62%, transparent);
-}
-
-/* ── Progress bar ── */
-.progress-wrap { position: absolute; top: 0; left: 0; right: 0; height: 5px; background: rgba(164,190,207,.4); z-index: 9; }
-.progress-bar { height: 100%; width: 0; background: rgb(118, 94, 50); transition: width .35s ease; }
-
-/* ── HUD (top info) ── */
-.hud {
-  position: absolute; top: 0; left: 0; right: 0; z-index: 5;
-  padding: 14px 16px 0; text-align: center;
-  opacity: 0; transition: opacity .4s ease; pointer-events: none;
-}
-.hud.on { opacity: 1; }
-.hello { font-family: 'Cormorant Garamond', serif; font-size: 15px; font-weight: 600; color: rgb(118, 94, 50); }
-.bal-label { font-size: 9px; letter-spacing: 2px; color: #4a5568; text-transform: uppercase; }
-.bal-value {
-  font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700;
-  color: rgb(118, 94, 50); animation: blink 1.6s ease-in-out infinite;
-}
-@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.6} }
-
-.energy-row {
-  display: flex; justify-content: space-between; font-size: 9px; font-style: italic;
-  color: #4a5568; margin: 7px 0 3px;
-}
-.energy-track {
-  height: 6px; background: rgba(255,255,255,.5); border-radius: 6px; overflow: hidden;
-  border: 1px solid rgba(118,94,50,.4);
-}
-.energy-fill { height: 100%; width: 0; background: linear-gradient(90deg, rgb(118,94,50), rgb(180,150,80)); transition: width .5s ease; }
-
-/* ── Achievement strip (side) ── */
-.strip { position: absolute; left: 10px; top: 150px; display: flex; flex-direction: column; gap: 5px; z-index: 5; }
-.strip .thumb {
-  width: 30px; height: 30px; border-radius: 7px;
-  border: 1px solid rgb(118,94,50); overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0,0,0,.12); animation: pop .35s ease;
-  background: rgba(255,255,255,.8);
-}
-@keyframes pop { from{opacity:0;transform:scale(.6)} to{opacity:1;transform:scale(1)} }
-.strip .thumb span { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; font-size: 16px; }
-
-/* ── Content panel (bottom) ── */
-.panel {
-  position: absolute; left: 0; right: 0; bottom: 0; z-index: 6;
-  padding: 0 16px calc(18px + env(safe-area-inset-bottom));
-  max-height: 74%; overflow-y: auto; -webkit-overflow-scrolling: touch; text-align: center;
-}
-.screen { display: none; }
-.screen.active { display: block; }
-
-.lead { font-family: 'Cormorant Garamond', serif; font-size: 18px; line-height: 1.4; margin-bottom: 12px; color: #1a1a2e; }
-.lead .big { color: rgb(118, 94, 50); font-weight: 700; }
-
-.name-input, .money-input {
-  width: 100%; font-family: 'Inter', sans-serif; font-size: 17px; text-align: center;
-  padding: 13px 12px; border: 2px solid rgba(118,94,50,.5); border-radius: 13px;
-  background: rgba(255,255,255,.92); color: #1a1a2e; outline: none;
-  margin-bottom: 10px; font-weight: 600;
-}
-.name-input:focus, .money-input:focus { border-color: rgb(118,94,50); box-shadow: 0 0 0 3px rgba(118,94,50,.15); }
-
-.cta {
-  font-family: 'Inter', sans-serif; font-size: 17px; font-weight: 700;
-  padding: 15px 20px; border: none; border-radius: 13px;
-  background: linear-gradient(180deg, rgb(150,120,60), rgb(118,94,50));
-  color: #fff; cursor: pointer; width: 100%;
-  box-shadow: 0 4px 0 rgb(90,70,35), 0 2px 12px rgba(118,94,50,.25);
-  letter-spacing: .3px;
-}
-.cta:active { transform: translateY(2px); box-shadow: 0 2px 0 rgb(90,70,35); }
-
-/* ── Affirmation box ── */
-.vow {
-  border: 2px solid rgba(118,94,50,.5); border-radius: 15px;
-  background: rgba(255,255,255,.85); padding: 15px 14px; margin-bottom: 12px;
-  animation: glow 2s ease-in-out infinite;
-}
-@keyframes glow {
-  0%,100% { box-shadow: 0 0 16px rgba(118,94,50,.2); }
-  50% { box-shadow: 0 0 34px rgba(118,94,50,.4); }
-}
-.vow .phrase {
-  font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 700;
-  color: rgb(118, 94, 50); font-style: italic; line-height: 1.3; margin: 8px 0;
-}
-.vow .note { font-size: 13px; color: #4a5568; }
-
-/* ── Quiz question ── */
-.tag {
-  display: inline-block; font-size: 10px; letter-spacing: 1px; padding: 4px 12px;
-  border-radius: 30px; background: rgba(255,255,255,.65); color: rgb(118,94,50);
-  margin-bottom: 9px; border: 1px solid rgba(118,94,50,.35); text-transform: uppercase;
-  font-weight: 600;
-}
-.question {
-  font-family: 'Cormorant Garamond', serif; font-size: 21px; line-height: 1.3;
-  font-weight: 700; margin-bottom: 13px; color: #1a1a2e;
-}
-.options { display: flex; flex-direction: column; gap: 8px; }
-.opt {
-  font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600;
-  line-height: 1.25; padding: 13px 14px; border: none; border-radius: 11px;
-  background: rgba(255,255,255,.88); color: #1a1a2e; cursor: pointer;
-  text-align: left; box-shadow: 0 2px 8px rgba(0,0,0,.08);
-  border: 1px solid rgba(118,94,50,.25); transition: all .15s ease;
-}
-.opt:hover { background: rgba(255,255,255,1); border-color: rgb(118,94,50); }
-.opt:active { transform: translateY(1px); box-shadow: 0 1px 4px rgba(0,0,0,.06); }
-
-/* ── Loading screen ── */
-.lt {
-  font-family: 'Cormorant Garamond', serif; font-size: 20px; color: rgb(118,94,50);
-  line-height: 1.25; margin-bottom: 10px; font-weight: 700;
-}
-.load-status { font-size: 14px; font-weight: 600; min-height: 20px; margin-bottom: 9px; color: #4a5568; }
-.load-track {
-  height: 14px; background: rgba(255,255,255,.5); border-radius: 10px; overflow: hidden;
-  border: 2px solid rgba(118,94,50,.4);
-}
-.load-fill { height: 100%; width: 0; background: linear-gradient(90deg, rgb(118,94,50), rgb(180,150,80)); transition: width .2s linear; }
-.load-pct {
-  font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700;
-  color: rgb(118,94,50); margin: 8px 0 4px;
-}
-
-/* ── Gate (entry screen) ── */
-.gate {
-  position: absolute; inset: 0; z-index: 20;
-  background: linear-gradient(355deg, rgba(240,250,250,.97) 15%, rgba(164,190,207,.97) 70%);
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 16px; padding: 24px; text-align: center;
-}
-.gate-t {
-  font-family: 'Cormorant Garamond', serif; font-size: 24px;
-  color: rgb(118,94,50); font-weight: 700; line-height: 1.3;
-}
-.gate-btn {
-  font-family: 'Inter', sans-serif; font-size: 19px; font-weight: 700;
-  padding: 16px 32px; border: none; border-radius: 14px;
-  background: linear-gradient(180deg, rgb(150,120,60), rgb(118,94,50));
-  color: #fff; cursor: pointer;
-  box-shadow: 0 5px 0 rgb(90,70,35), 0 2px 15px rgba(118,94,50,.3);
-}
-.gate-btn:active { transform: translateY(2px); box-shadow: 0 3px 0 rgb(90,70,35); }
-.gate-s { font-size: 13px; color: #4a5568; font-style: italic; }
-
-/* ── Achievement modal ── */
-.overlay {
-  display: none; position: absolute; inset: 0; z-index: 30;
-  background: rgba(240,250,250,.92); backdrop-filter: blur(8px);
-  align-items: center; justify-content: center; padding: 16px; overflow-y: auto;
-}
-.overlay.active { display: flex; }
-.modalcard {
-  width: 100%; margin: auto; text-align: center; padding: 20px 16px 18px;
-  border-radius: 18px; background: #fff;
-  border: 2px solid rgba(118,94,50,.4);
-  box-shadow: 0 8px 40px rgba(0,0,0,.1);
-}
-.modaltop { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 700; color: rgb(118,94,50); margin-bottom: 10px; }
-.achname { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; color: #1a1a2e; margin-bottom: 8px; line-height: 1.1; }
-.achsub { font-size: 15px; line-height: 1.35; margin-bottom: 13px; color: #4a5568; }
-.achicon { font-size: 60px; margin: 10px 0; }
-.balbox {
-  font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 700;
-  color: rgb(118,94,50); background: rgba(240,250,250,.6);
-  border: 2px solid rgba(118,94,50,.3); border-radius: 12px;
-  padding: 11px; margin-bottom: 13px;
-}
-
-/* ── Sacred question modal ── */
-.modalcard.bless {
-  border-color: rgb(118,94,50);
-  box-shadow: 0 0 46px rgba(118,94,50,.25), 0 0 90px rgba(164,190,207,.3);
-}
-.bless .modaltop { color: rgb(118,94,50); letter-spacing: 1px; }
-.bonus {
-  font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 700;
-  color: rgb(118,94,50); margin: 0 0 10px;
-  text-shadow: 0 0 18px rgba(118,94,50,.3);
-  animation: pop .45s ease;
-}
-
-/* ── Cross icon for gate ── */
-.gate-cross {
-  font-size: 60px; color: rgb(118,94,50); opacity: .6;
-  filter: drop-shadow(0 0 15px rgba(118,94,50,.2));
-}
+/* modals */
+.overlay{display:none;position:absolute;inset:0;z-index:30;align-items:center;justify-content:center;padding:16px;overflow-y:auto;
+  background:rgba(20,32,44,.72)}
+.overlay.active{display:flex}
+.modalcard{width:100%;margin:auto;text-align:center;padding:22px 16px 18px;border-radius:8px;background:#fff;
+  border-top:5px solid rgb(var(--brown));box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.modaltop{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgb(var(--brown));margin-bottom:12px}
+.achimg{width:112px;height:112px;margin:0 auto 12px;border-radius:50%;overflow:hidden;border:3px solid #fff;
+  box-shadow:0 0 0 2px rgb(var(--brown)),0 8px 22px rgba(var(--brown),.35)}
+.achimg img{width:100%;height:100%;object-fit:cover;display:block}
+.achname{font-family:var(--serif);font-size:29px;font-weight:700;line-height:1.05;margin-bottom:8px}
+.achsub{font-size:15px;line-height:1.4;color:#222;margin-bottom:14px}
+.balbox{font-family:var(--serif);font-size:22px;font-weight:700;padding:10px;margin-bottom:14px;border-radius:6px;background:rgb(var(--cream))}
+.modalcard.bless{border-top-color:rgb(var(--sky));box-shadow:0 0 0 1px rgba(var(--sky),.6),0 0 60px rgba(var(--mist),.5)}
+.bonus{font-family:var(--serif);font-size:40px;font-weight:700;color:rgb(var(--brown));margin-bottom:10px;animation:pop .45s ease}
+@media (prefers-reduced-motion:reduce){.bonus,.bal-value,.bal-value.bump,.vow{animation:none}}
 </style>
 </head>
 <body>
-
-<!-- ── VATICAN HEADER ── -->
-<header class="va-header">
-  <div class="container">
-    <div class="upper-header">
-      <div class="header-col-left">
-        <h1><a href="#"><i>The</i> <span class="text-uppercase">Holy</span> <b>See</b></a></h1>
-      </div>
-      <div class="header-col-center">
-        <div class="conteiner-logo">
-          <img src="data:image/png;base64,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" alt="Vatican Logo">
-        </div>
-      </div>
-      <div class="header-col-right">
-        <div id="language">EN <svg viewBox="0 0 10 10"><polygon points="0,3 10,3 5,8" fill="#000"/></svg></div>
-        <div class="va-icon-search"><svg viewBox="0 0 27 27"><path d="M18.86 17.44l5.14 5.14-1.42 1.42-5.14-5.14A9.5 9.5 0 1118.86 17.44zM11.5 19A7.5 7.5 0 1011.5 4a7.5 7.5 0 000 15z"/></svg></div>
-        <button class="navbar-toggler"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
-      </div>
-    </div>
-  </div>
-</header>
-
-<!-- ── QUIZ APP ── -->
 <div class="app" id="app">
 
-  <!-- Background: your vturb video goes here -->
   <div class="stage" id="stage">
-    <!-- ═══════════════════════════════════════════════
-         SUBSTITUA ESTE BLOCO PELO SEU VIDEO EMBED VTURB
-         ═══════════════════════════════════════════════ -->
-    <div style="position:absolute;inset:0;background:linear-gradient(355deg, rgb(240, 250, 250) 15%, rgb(164, 190, 207) 70%)">
-      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:.06">
-        <div style="font-size:120px;color:rgb(118,94,50)">✝</div>
-      </div>
-    </div>
-    <!-- ═══════════════════════════════════════════════ -->
+    <div class="vwrap" id="w-v1"></div>
+    <div class="vwrap" id="w-v2"></div>
+    <div class="vwrap" id="w-v3"></div>
+    <div class="vwrap" id="w-v4"></div>
+    <div class="vwrap" id="w-sky"></div>
+    <div class="vwrap" id="w-yes"></div>
+    <div class="vwrap" id="w-no"></div>
+    <div class="vwrap" id="w-v5"></div>
+    <div class="vwrap" id="w-v6"></div>
+    <div class="vwrap" id="w-v7"></div>
+    <div class="vwrap" id="w-v8"></div>
   </div>
-  <div class="scrim-top"></div>
-  <div class="scrim-bottom"></div>
-  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
 
-  <!-- HUD -->
+  <div class="fade-top"></div>
+  <div class="fade-low"></div>
+  <div class="bar"><span id="progressBar"></span></div>
+  <button class="mute" id="muteBtn" hidden aria-label="Sound">🔊</button>
+
   <div class="hud" id="hud">
     <div class="hello" id="hello"></div>
     <div class="bal-label">Account Balance</div>
     <div class="bal-value" id="balValue">$0.00</div>
     <div class="energy-row"><span>Your energy is aligning with the divine...</span><span id="energyPct">5%</span></div>
     <div class="energy-track"><div class="energy-fill" id="energyFill"></div></div>
-    <div class="strip" id="strip"></div>
   </div>
+  <div class="strip" id="strip"></div>
 
-  <!-- Content panel -->
+  <div class="speaking" id="speaking" hidden>The Divine is speaking<i></i><i></i><i></i></div>
+
   <div class="panel" id="panel">
-
-    <!-- Screen 1: Name input -->
     <div class="screen active" id="entrance">
-      <div class="lead">God does not bring you here by accident.<br>
-        <span class="big">Type your name below and step into what was prepared for you.</span></div>
-      <input type="text" id="nameInput" class="name-input" placeholder="Your name" autocomplete="off">
-      <button class="cta" id="startBtn">BEGIN</button>
-    </div>
-
-    <!-- Screen 2: Affirmation -->
-    <div class="screen" id="affirmation">
-      <div class="vow">
-        <div class="note">Repeat this phrase out loud:</div>
-        <div class="phrase">"The life of my dreams begins with my choice."</div>
-        <div class="note">Only click continue after repeating it out loud.</div>
+      <div class="revealable">
+        <div class="lead">God does not bring you here by accident.<br>
+          <span class="big">Type your name below and step into what was prepared for you.</span></div>
+        <input type="text" id="nameInput" class="field" placeholder="Your name" autocomplete="off">
+        <button class="cta" id="startBtn">Begin</button>
       </div>
-      <button class="cta" id="affBtn">Continue Journey</button>
     </div>
-
-    <!-- Screen 3: Questions -->
+    <div class="screen" id="affirmation">
+      <div class="revealable">
+        <div class="vow">
+          <div class="note">Repeat this phrase out loud:</div>
+          <div class="phrase">"The life of my dreams begins with my choice."</div>
+          <div class="note">Only click continue after repeating it out loud.</div>
+        </div>
+        <button class="cta" id="affBtn">Continue Journey</button>
+      </div>
+    </div>
     <div class="screen" id="questionScreen">
       <div class="tag" id="qtag"></div>
       <div class="question" id="qtext"></div>
-      <div id="qbody"></div>
+      <div id="qbody" class="revealable"></div>
     </div>
-
-    <!-- Screen 4: Loading -->
     <div class="screen" id="loading">
       <div class="lt" id="loadTitle"></div>
       <div class="load-status" id="loadStatus">Starting transformation...</div>
@@ -402,29 +204,28 @@ header h1 a b { font-weight: 700; }
     </div>
   </div>
 
-  <!-- Gate (entry overlay) -->
   <div class="gate" id="gate">
-    <div class="gate-cross">✝</div>
-    <div class="gate-t">A message from the divine<br>is waiting for you</div>
+    <div class="mark">✠</div>
+    <div class="gate-t">A message from <i>the divine</i><br>is waiting for you</div>
     <button class="gate-btn" id="gateBtn">▶ TAP TO BEGIN</button>
     <div class="gate-s">Turn your sound on 🔊</div>
   </div>
 
-  <!-- Achievement overlay -->
   <div class="overlay" id="overlay"><div class="modalcard" id="modalcard"></div></div>
 </div>
+
 
 <script>
 // ═══════════════════════════════════════════
 // QUIZ FUNNEL — 100% built from scratch
-// Vatican design theme
 // ═══════════════════════════════════════════
-
 const $ = id => document.getElementById(id);
 
-// ── QUESTIONS ──
+// ── Achievement images base URL ──
+// TROQUE para o URL base onde suas imagens estão hospedadas
+const IMG_BASE = 'https://mymichaelguide.com/';
+
 const questions = [
-  // BLOCK 1 — Financial Awakening
   { type:"number", text:"[NAME], if you looked at your bank account today, how much would you have available?", placeholder:"Enter numbers only (e.g. 1500)" },
   { type:"choice", text:"[NAME], do you feel like you're living the life God dreamed for you?",
     options:["Yes, but I know I can live more","No, I feel I'm far from it","Sometimes I wonder about this..."] },
@@ -436,14 +237,12 @@ const questions = [
     options:["No, I want to change","More or less","Yes, but I want more"] },
   { type:"choice", text:"How many times have you asked God for a sign to change your life?",
     options:["Many times","A few times","I don't usually ask for signs","This is my first time"] },
-  // BLOCK 2 — Faith & Commitment
   { type:"choice", text:"[NAME], if today were your final faith test… what would you do right now?",
     options:["I would take action like someone who believes in miracles","I'd take a small, scared step... but still take a step","I'd stay frozen... one more time... just like the other times I gave up"] },
   { type:"choice", text:"Do you believe God can transform your life with just one single decision from you?",
     options:["Yes, absolutely","I have doubts","I don't know"] },
   { type:"choice", text:"Are you willing to make TODAY your day of faith and responsibility for your new life?",
     options:["Yes, I'm ready","I need a clearer sign","No"] },
-  // BLOCK 3 — Vision & Desire
   { type:"choice", text:"If God gave you the chance to win your dream home… what would it look like?",
     options:["Large, with several rooms","A modern apartment","A simple house, but full of peace","I don't think much about it"] },
   { type:"choice", text:"What car do you imagine parked in front of your ideal home?",
@@ -456,7 +255,6 @@ const questions = [
     options:["Pay off my debts","Buy a house","Fulfill my family's dream","Invest in my future"] },
   { type:"choice", text:"Imagine that 30 days from now, your life is 100% transformed. Which of these images represents your future?",
     options:["Luxury home and financial freedom","Perfect health and vitality","Happy family and love","Travel and new experiences"] },
-  // BLOCK 4 — Breaking Blocks
   { type:"choice", text:"Do you feel there's something spiritual or emotional blocking you?",
     options:["Yes, a weight I can't explain","Sometimes I feel this","No"] },
   { type:"choice", text:"Which of these statements best describes you?",
@@ -468,7 +266,6 @@ const questions = [
   { type:"choice", text:"If God gave you the chance to start over today… would you accept?",
     options:["Yes, without hesitation","Yes, but with some fear","I'm not ready"] },
 ];
-
 function tagFor(i){
   if(i<=5) return "Financial Awakening";
   if(i<=8) return "Faith & Commitment";
@@ -476,24 +273,29 @@ function tagFor(i){
   return "Breaking Blocks";
 }
 
-// ── ACHIEVEMENTS ──
 const ACH = {
-  mult:      { name:"100x Multiplication", icon:"⚡", sub:"" },
-  future:    { name:"I Choose My Future", icon:"🌟", sub:"The power to change your life is in your hands!" },
-  faith:     { name:"Faith Decision", icon:"🙏", sub:"Your Faith Will Move Mountains" },
-  home:      { name:"Dream Home", icon:"🏠", sub:"Your Dream Home Is on Its Way" },
-  car:       { name:"Dream Car", icon:"🚗", sub:"Your Dream Car Is Reserved" },
-  family:    { name:"Happy Family", icon:"👨‍👩‍👧‍👦", sub:"The Happy Family You Deserve" },
-  health:    { name:"Perfect Health", icon:"❤️", sub:"Your Perfect Health Is Activated" },
-  abundance: { name:"Abundance", icon:"💸", sub:"Imagine… $277,000 being deposited into your account right now!" },
-  boost:     { name:"100x Boost", icon:"🚀", sub:"Your Manifestation Power Just Multiplied by 100x" },
-  blocks:    { name:"Blocks Broken", icon:"🔓", sub:"All Mental Blocks Have Been Removed" },
+  mult:      { name:"100x Multiplication", img:"100X-god.jpg", sub:"", btn:"⚡ YES! I receive 100x more!" },
+  future:    { name:"I Choose My Future", img:"I-choose-my-future.jpg", sub:"The power to change your life is in your hands!", btn:"⚡ Continue Evolution" },
+  faith:     { name:"Faith Decision", img:"Faith.jpg", sub:"🙏 Your Faith Will Move Mountains", btn:"⚡ Continue Evolution" },
+  home:      { name:"Dream Home", img:"dream-house.jpg", sub:"🏠 Your Dream Home Is on Its Way", btn:"⚡ Continue Evolution" },
+  car:       { name:"Dream Car", img:"Dream-car.jpg", sub:"🚗 Your Dream Car Is Reserved", btn:"⚡ Continue Evolution" },
+  family:    { name:"Happy Family", img:"family.jpg", sub:"👨‍👩‍👧‍👦 The Happy Family You Deserve", btn:"⚡ Continue Evolution" },
+  health:    { name:"Perfect Health", img:"health.jpg", sub:"❤️ Your Perfect Health Is Activated", btn:"⚡ Continue Evolution" },
+  abundance: { name:"Abundance", img:"abundance.jpg", sub:"💸 Imagine… $277,000 being deposited into your account right now!", btn:"⚡ YES! I believe, I receive!" },
+  boost:     { name:"100x Boost", img:"100x-boost.jpg", sub:"⚡ Your Manifestation Power Just Multiplied by 100x", btn:"⚡ Continue Evolution" },
+  blocks:    { name:"Blocks Broken", img:"blocks-broken.jpg", sub:"🔓 All Mental Blocks Have Been Removed", btn:"⚡ Continue Evolution" },
 };
 const unlockAfter = { 0:"mult", 4:"future", 7:"faith", 9:"home", 10:"car", 11:"family", 12:"health", 13:"abundance", 14:"boost", 15:"blocks" };
+
+/* Video → stage map:
+   v1=entrance  v2=affirmation  v3=Q0  v4=Q1-5
+   sky=sacred intro  yes/no=sacred response
+   v5=Q6-8  v6=Q9-14  v7=Q15-19  v8=loading */
+const CLIPS = { entrance:'v1', affirm:'v2', q0:'v3', q1:'v4', q6:'v5', q9:'v6', q15:'v7', loading:'v8' };
+ACH.blessing = { name:"Heavenly Blessing", img:"227/media/blessing.jpg" };
 const SACRED_AFTER = 3;
 const BLESS_BONUS = 7777;
 
-// ── STATE ──
 let current = 0, userName = "", balanceValue = 0;
 const answers = [], unlocked = [];
 let sacredDone = false;
@@ -503,11 +305,135 @@ let sacredDone = false;
 // ═══════════════════════════════════════════
 const OFFER_URL = "#SEU-LINK-AQUI";
 
-// ── HELPERS ──
+// ── Keyboard handling ──
+let fullH = 0;
+function fixH(){
+  const vv = window.visualViewport, root = document.documentElement;
+  const h = vv ? vv.height : window.innerHeight;
+  if(h > fullH) fullH = h;
+  root.style.setProperty('--vvh', h + 'px');
+  const app = $('app'); if(app && vv) app.style.top = vv.offsetTop + 'px';
+  root.classList.toggle('kb-open', fullH - h > 140);
+}
+fixH();
+if(window.visualViewport){
+  visualViewport.addEventListener('resize', fixH);
+  visualViewport.addEventListener('scroll', fixH);
+}
+window.addEventListener('orientationchange', ()=> setTimeout(()=>{ fullH = 0; fixH(); }, 250));
+document.addEventListener('focusin', e=>{
+  if(e.target.tagName !== 'INPUT') return;
+  setTimeout(()=>{
+    fixH();
+    const btn = e.target.parentNode && e.target.parentNode.querySelector('.cta');
+    if(btn) btn.scrollIntoView({block:'nearest'});
+  }, 350);
+});
+document.addEventListener('focusout', ()=> setTimeout(()=>{ window.scrollTo(0,0); fixH(); }, 120));
+
+// ── VTURB VIDEO MANAGEMENT ──
+// Only ONE player exists in the page at a time: the clip on screen is mounted when it
+// starts, and the previous one is paused and removed so it can never talk in the background.
+const ACCOUNT = '80d0b89d-7901-4c62-bf15-807e2dab2483';
+const PLAYERS = { v1:'6b21c2680f34e9fc33646741', v2:'6b21c26eb3a501ddaf2d632a', v3:'6b21c27a3ffca7e64ae41b4e',
+  v4:'6b21c29046e11fd6c9e382fc', sky:'6b21c26346e11fd6c9e382db', yes:'6b21c2819c3a8bcdeb61cce7',
+  no:'6b21c25c6ca72084e2d38dce', v5:'6b21c28b0f34e9fc3364676c', v6:'6b21c2752783dc8c964134f8',
+  v7:'6b21c28680ecc477c2dea023', v8:'6b21c29c24b2a6a96c590142' };
+let activeKey = null, prevKey = null, muted = false, playToken = 0;
+
+function waiting(on){
+  document.body.classList.toggle('waiting', !!on);
+  $('speaking').hidden = !on;
+}
+const wrapOf = key => $('w-' + key);
+// vturb draws its <video> inside the player's private render root, so search there too
+function findVideos(root, out){
+  out = out || [];
+  if(!root || !root.querySelectorAll) return out;
+  root.querySelectorAll('*').forEach(e=>{
+    if(e.tagName === 'VIDEO') out.push(e);
+    if(e.shadowRoot) findVideos(e.shadowRoot, out);
+    if(e.renderRoot && e.renderRoot !== e) findVideos(e.renderRoot, out);
+  });
+  return out;
+}
+const playerOf = key => { const w = key && wrapOf(key); return w ? w.querySelector('vturb-smartplayer') : null; };
+function videoOf(key){
+  const w = key && wrapOf(key); if(!w) return null;
+  return findVideos(w)[0] || null;
+}
+function silence(key){
+  const v = videoOf(key);
+  if(v){ try{ v.muted = true; v.pause(); }catch(e){} }
+}
+function unmount(key){
+  const w = key && wrapOf(key); if(!w) return;
+  silence(key);
+  w.classList.remove('on');
+  w.innerHTML = '';
+}
+function mount(key){
+  const w = wrapOf(key), id = PLAYERS[key];
+  w.innerHTML = '<vturb-smartplayer id="vid-' + id + '"><div class="vturb-player-placeholder" style="position:relative;width:100%;padding:177.78% 0 0;background:#000"></div></vturb-smartplayer>';
+  const sc = document.createElement('script');
+  sc.async = true;
+  sc.src = 'https://scripts.converteai.net/' + ACCOUNT + '/players/' + id + '/v4/player.js' + (mount.used[key] ? '?r=' + Date.now() : '');
+  mount.used[key] = true;
+  w.appendChild(sc);
+}
+mount.used = {};
+
+// safety net: anything that isn't the active clip stays silent
+setInterval(()=>{
+  document.querySelectorAll('.vwrap').forEach(w=>{
+    if(w.id === 'w-' + activeKey) return;
+    findVideos(w).forEach(v=>{ if(!v.paused){ v.muted = true; v.pause(); } });
+  });
+}, 400);
+
+function playClip(key, done){
+  if(!key || !PLAYERS[key]){ waiting(false); done && done(); return; }
+  const token = ++playToken;
+  const old = activeKey; activeKey = key;
+  mount(key);
+  wrapOf(key).classList.add('on');            // visible right away (thumbnail, then video)
+  if(old && old !== key) setTimeout(()=> unmount(old), 450);
+  waiting(true);
+  let tries = 0, over = false, safety = null, poll = null;
+  const finish = ()=>{
+    if(over || token !== playToken) return; over = true;
+    clearTimeout(safety); clearInterval(poll);
+    waiting(false); done && done();
+  };
+  (function go(){
+    if(token !== playToken) return;
+    const sp = playerOf(key), v = videoOf(key);
+    if(!sp || (!v && typeof sp.play !== 'function')){ if(++tries < 60) return setTimeout(go, 250); return finish(); }
+    try{ sp.play && sp.play(); }catch(e){}
+    if(v){
+      v.loop = false;
+      v.muted = muted;
+      v.addEventListener('ended', finish);     // stays frozen on the last frame
+      const p = v.play();
+      if(p && p.catch) p.catch(()=>{ v.muted = true; v.play().catch(()=>{}); });
+    } else if(!v && ++tries < 60){ setTimeout(go, 250); }
+    // backup end detection through the player API
+    clearInterval(poll);
+    poll = setInterval(()=>{
+      const d = Number(sp.duration), t = Number(sp.currentTime);
+      if(d > 0 && t >= d - 0.25 && sp.paused) finish();
+    }, 300);
+    clearTimeout(safety);
+    const d = Number(sp.duration) || (v && v.duration) || 90;
+    safety = setTimeout(finish, (isFinite(d) ? d + 8 : 98) * 1000);
+  })();
+}
+
+// ── Helpers ──
 function show(id){
+  $('panel').scrollTop = 0;
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   $(id).classList.add('active');
-  $('panel').scrollTop = 0;
 }
 const personalize = t => t.replaceAll("[NAME]", userName || "friend");
 const fmt = n => "$" + Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -520,11 +446,10 @@ function renderHeader(){
   $('energyPct').textContent = pct + "%";
   $('energyFill').style.width = pct + "%";
   $('strip').innerHTML = unlocked.map(k=>
-    '<div class="thumb"><span>'+ACH[k].icon+'</span></div>'
+    '<div class="thumb"><img src="'+IMG_BASE+ACH[k].img+'" alt="" onerror="this.style.display=\'none\'"></div>'
   ).join('');
 }
 
-// ── QUESTION RENDER ──
 function renderQuestion(){
   const q = questions[current];
   renderHeader();
@@ -535,18 +460,18 @@ function renderQuestion(){
 
   if(q.type === "number"){
     const input = document.createElement('input');
-    input.type = "number"; input.className = "money-input"; input.placeholder = q.placeholder; input.inputMode = "numeric";
+    input.type = "number"; input.className = "field"; input.placeholder = q.placeholder; input.inputMode = "numeric";
     const btn = document.createElement('button');
     btn.className = "cta"; btn.textContent = "Continue";
     btn.onclick = ()=>{
       if(input.value === ""){ input.focus(); return; }
       const v = parseFloat(input.value) || 0;
       answers[current] = v; balanceValue = v * 101;
-      input.blur();
-      afterAnswer();
+      input.blur(); afterAnswer();
     };
     body.appendChild(input); body.appendChild(btn);
     btn.addEventListener('mousedown', e=> e.preventDefault());
+    input.addEventListener('focus', ()=> setTimeout(()=> btn.scrollIntoView({block:'nearest'}), 300));
     input.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); btn.click(); } });
   } else {
     const w = document.createElement('div'); w.className = "options";
@@ -557,9 +482,12 @@ function renderQuestion(){
     });
     body.appendChild(w);
   }
+
+  // Play clip if this question index triggers a new video
+  const ck = CLIPS['q'+current];
+  if(ck) playClip(ck, null);
 }
 
-// ── FLOW CONTROL ──
 function afterAnswer(){
   const key = unlockAfter[current];
   if(key) showUnlock(key, advance); else advance();
@@ -570,22 +498,24 @@ function advance(){
   if(current >= questions.length) startLoading(); else renderQuestion();
 }
 
-// ── SACRED QUESTION (between Q4 and Q5) ──
+// ── Sacred question ──
 function sacredQuestion(){
   renderHeader();
   $('qtag').textContent = "A Sacred Presence";
   $('qtext').textContent = personalize("[NAME], have you ever lost someone you love deeply?");
   const body = $('qbody'); body.innerHTML = "";
   const w = document.createElement('div'); w.className = "options";
-  [["Yes, I have", "yes"], ["No, I haven't", "no"]].forEach(([txt, k])=>{
+  [["Yes, I have","yes"],["No, I haven't","no"]].forEach(([txt, k])=>{
     const b = document.createElement('button'); b.className = "opt"; b.textContent = txt;
     b.onclick = ()=>{
       answers.sacred = k;
-      showBlessing(k);
+      body.innerHTML = "";
+      playClip(k, ()=> showBlessing(k));
     };
     w.appendChild(b);
   });
   body.appendChild(w);
+  playClip('sky', null);
 }
 
 function countUp(el, from, to){
@@ -605,8 +535,8 @@ function showBlessing(k){
     ? "Your loved one in heaven just sent you a blessing — and it was added to your account."
     : "Heaven's shield now covers everyone you love — and a blessing was added to your account.";
   openOverlay(
-    '<div class="modaltop">🤍 HEAVENLY BLESSING UNLOCKED</div>'+
-    '<div class="achicon">🕊️</div>'+
+    '<div class="modaltop">🤍 &nbsp;HEAVENLY BLESSING UNLOCKED</div>'+
+    '<div class="achimg"><img src="'+IMG_BASE+'227/media/blessing.jpg" alt="" onerror="this.style.display=\'none\'"></div>'+
     '<div class="achsub">'+sub+'</div>'+
     '<div class="bonus">+'+fmt(BLESS_BONUS)+'</div>'+
     '<div class="balbox">New Balance: <span id="blessBal">'+fmt(before)+'</span></div>'+
@@ -614,6 +544,7 @@ function showBlessing(k){
   $('modalcard').classList.add('bless');
   countUp($('blessBal'), before, balanceValue);
   countUp($('balValue'), before, balanceValue);
+  const bv = $('balValue'); bv.classList.remove('bump'); void bv.offsetWidth; bv.classList.add('bump'); setTimeout(()=> bv.classList.remove('bump'), 950);
   $('modalBtn').onclick = ()=>{
     if(!unlocked.includes('blessing')) unlocked.push('blessing');
     $('modalcard').classList.remove('bless');
@@ -621,7 +552,6 @@ function showBlessing(k){
   };
 }
 
-// ── ACHIEVEMENT MODAL ──
 function openOverlay(html){
   if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
   $('modalcard').innerHTML = html; $('overlay').classList.add('active');
@@ -634,39 +564,42 @@ function showUnlock(key, done){
     ? '<div class="achsub">'+userName+', today I\'m adding 100x more to your account — do you believe?</div><div class="balbox">New Balance: '+fmt(balanceValue)+'</div>'
     : '<div class="achsub">'+a.sub+'</div>';
   openOverlay(
-    '<div class="modaltop">✓ UNLOCKED! ✦</div>'+
-    '<div class="achicon">'+a.icon+'</div>'+
+    '<div class="modaltop">✓ &nbsp;UNLOCKED! &nbsp;✦</div>'+
+    '<div class="achimg"><img src="'+IMG_BASE+a.img+'" alt="" onerror="this.style.display=\'none\'"></div>'+
     '<div class="achname">'+a.name+'</div>'+ extra +
-    '<button class="cta" id="modalBtn">⚡ Continue</button>');
+    '<button class="cta" id="modalBtn">'+a.btn+'</button>');
   $('modalBtn').onclick = ()=>{
     if(!unlocked.includes(key)) unlocked.push(key);
-    closeOverlay(); done();
+    if(key === "abundance"){ showMoneyBox(done); } else { closeOverlay(); done(); }
   };
 }
 
-// ── LOADING SCREEN ──
+function showMoneyBox(done){
+  openOverlay(
+    '<div class="modaltop">💰 &nbsp;Money</div>'+
+    '<div class="achname" style="font-size:24px">'+userName+'</div>'+
+    '<div class="achsub">Your manifestation potential depends on your choice. Think big to manifest big things — you are the size of your courage.</div>'+
+    '<button class="cta" id="modalBtn">Continue Journey</button>');
+  $('modalBtn').onclick = ()=>{ closeOverlay(); done(); };
+}
+
+// ── Loading ──
 function startLoading(){
   $('progressBar').style.width = "100%";
   $('hud').classList.remove('on');
   $('loadTitle').textContent = userName + ", your Divine Manifestation Script is being created...";
+  document.body.classList.add('noSpeak');
   show('loading');
+  playClip(CLIPS.loading, null);
 
-  const stages = [
-    [0,"Starting transformation..."],
-    [22,"Reading the desires of your heart..."],
-    [45,"Aligning your energy with the divine..."],
-    [68,"Breaking spiritual blocks..."],
-    [85,"Writing your Sacred Script, word by word..."],
-    [97,"Finalizing your manifestation..."]
-  ];
-  const totalDur = 12000;
+  const stages = [[0,"Starting transformation..."],[22,"Reading the desires of your heart..."],
+    [45,"Aligning your energy with the divine..."],[68,"Breaking spiritual blocks..."],
+    [85,"Writing your Sacred Script, word by word..."],[97,"Finalizing your manifestation..."]];
   let elapsed = 0;
   const timer = setInterval(()=>{
     elapsed += 160;
-    const pct = Math.min(100, elapsed/totalDur*100);
-    for(let i=stages.length-1;i>=0;i--){
-      if(pct >= stages[i][0]){ $('loadStatus').textContent = stages[i][1]; break; }
-    }
+    const pct = Math.min(100, elapsed/12000*100);
+    for(let i=stages.length-1;i>=0;i--){ if(pct >= stages[i][0]){ $('loadStatus').textContent = stages[i][1]; break; } }
     $('loadFill').style.width = pct + "%";
     $('loadPct').textContent = Math.floor(pct) + "%";
     if(pct >= 100){
@@ -678,21 +611,26 @@ function startLoading(){
 }
 
 function gotoOffer(){
-  // ═══════════════════════════════════════════
-  // REDIRECIONA PARA SUA PÁGINA DE OFERTA
-  // ═══════════════════════════════════════════
   window.location.href = OFFER_URL;
 }
 
-// ── START / GATE ──
+// ── Gate / Start ──
 $('gateBtn').onclick = ()=>{
   $('gate').style.display = 'none';
+  $('muteBtn').hidden = false;
+  playClip(CLIPS.entrance, null);
+};
+$('muteBtn').onclick = ()=>{
+  muted = !muted;
+  const v = videoOf(activeKey); if(v) v.muted = muted;
+  $('muteBtn').textContent = muted ? '🔇' : '🔊';
 };
 $('startBtn').onclick = ()=>{
   const v = $('nameInput').value.trim();
   if(v === ""){ $('nameInput').focus(); return; }
   userName = v; $('nameInput').blur();
   show('affirmation');
+  playClip(CLIPS.affirm, null);
 };
 $('nameInput').addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); $('startBtn').click(); } });
 $('startBtn').addEventListener('mousedown', e=> e.preventDefault());
