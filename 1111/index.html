@@ -45,15 +45,16 @@ html.kb-open .fade-low{height:100%}
 .bar span{display:block;height:100%;width:0;background:rgb(var(--brown));transition:width .35s ease}
 
 /* top HUD */
-.hud{position:absolute;top:0;left:0;right:0;z-index:5;padding:14px 58px 0;text-align:center;opacity:0;transition:opacity .4s;pointer-events:none}
+.hud{position:absolute;top:10px;left:56px;right:56px;z-index:5;padding:9px 12px 10px;text-align:center;opacity:0;transition:opacity .4s;pointer-events:none;
+  background:rgba(255,255,255,.94);border-radius:10px;border:1px solid rgba(var(--brown),.35);box-shadow:0 4px 16px rgba(0,0,0,.25)}
 .hud.on{opacity:1}
-.hello{font-family:var(--serif);font-style:italic;font-weight:600;font-size:17px;color:rgb(var(--brown-dk))}
-.bal-label{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgb(var(--brown));margin-top:2px}
+.hello{font-family:var(--serif);font-style:italic;font-weight:700;font-size:16px;line-height:1.15;color:#2a1f0e}
+.bal-label{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgb(var(--brown-dk));margin-top:3px}
 .bal-value{font-family:var(--serif);font-size:31px;font-weight:700;line-height:1.05;color:#111;animation:breathe 1.8s ease-in-out infinite}
 @keyframes breathe{0%,100%{opacity:1}50%{opacity:.65}}
 .bal-value.bump{animation:bump .9s ease}
 @keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.16);color:rgb(var(--brown))}100%{transform:scale(1)}}
-.energy-row{display:flex;justify-content:space-between;font-size:9.5px;font-style:italic;color:#333;margin:6px 0 3px}
+.energy-row{display:flex;justify-content:space-between;gap:6px;font-size:10px;font-weight:600;color:#222;margin:6px 0 3px}
 .energy-track{height:5px;border-radius:5px;overflow:hidden;background:rgba(var(--cream),.9);border:1px solid rgba(var(--brown),.35)}
 .energy-fill{height:100%;width:0;background:linear-gradient(90deg,rgb(var(--brown-dk)),rgb(var(--brown)));transition:width .5s}
 
@@ -67,7 +68,7 @@ html.kb-open .fade-low{height:100%}
 .mute{position:absolute;right:12px;top:12px;z-index:8;width:38px;height:38px;border:none;border-radius:50%;
   background:rgba(255,255,255,.85);color:rgb(var(--brown));font-size:16px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 
-.speaking{position:absolute;left:0;right:0;bottom:22px;z-index:6;text-align:center;font-size:10.5px;font-weight:600;
+.speaking{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;z-index:6;white-space:nowrap;text-align:center;font-size:10.5px;font-weight:700;padding:7px 14px;border-radius:30px;background:rgba(255,255,255,.93);
   letter-spacing:2px;text-transform:uppercase;color:rgb(var(--brown))}
 .speaking i{display:inline-block;width:5px;height:5px;margin-left:3px;border-radius:50%;background:rgb(var(--brown));animation:dot 1.2s infinite}
 .speaking i:nth-child(2){animation-delay:.2s}.speaking i:nth-child(3){animation-delay:.4s}
@@ -81,7 +82,7 @@ body.noSpeak .speaking{display:none}
 .revealable{transition:opacity .45s ease,transform .45s ease}
 body.waiting .revealable{opacity:0;transform:translateY(12px);pointer-events:none}
 
-.lead{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.25;margin-bottom:12px;text-shadow:0 0 12px rgba(255,255,255,.9),0 0 3px #fff}
+.lead{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.25;margin-bottom:12px;color:#111;background:rgba(255,255,255,.93);border-radius:10px;padding:10px 12px;box-shadow:0 4px 16px rgba(0,0,0,.18)}
 .lead .big{font-style:italic;color:rgb(var(--brown-dk))}
 .field{width:100%;font-family:var(--sans);font-size:18px;font-weight:600;text-align:center;padding:13px 12px;margin-bottom:10px;
   border:2px solid rgb(var(--brown));border-radius:6px;background:#fff;color:#111;outline:none}
@@ -99,14 +100,14 @@ body.waiting .revealable{opacity:0;transform:translateY(12px);pointer-events:non
 
 .tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;margin-bottom:8px;
   border-radius:30px;background:rgb(var(--cream));color:rgb(var(--brown-dk));border:1px solid rgba(var(--brown),.4)}
-.question{font-family:var(--serif);font-size:23px;font-weight:700;line-height:1.2;margin-bottom:12px;text-shadow:0 0 12px rgba(255,255,255,.9),0 0 3px #fff}
+.question{font-family:var(--serif);font-size:23px;font-weight:700;line-height:1.2;margin-bottom:12px;color:#111;background:rgba(255,255,255,.93);border-radius:10px;padding:10px 12px;box-shadow:0 4px 16px rgba(0,0,0,.18)}
 .options{display:flex;flex-direction:column;gap:8px}
 .opt{font-family:var(--sans);font-size:15px;font-weight:600;line-height:1.25;text-align:left;padding:13px 15px;cursor:pointer;
   border:none;border-radius:6px;color:#fff;background:linear-gradient(180deg,rgb(140,114,68),rgb(var(--brown)));box-shadow:0 3px 0 rgb(var(--brown-dk))}
 .opt:active{transform:translateY(2px);box-shadow:0 1px 0 rgb(var(--brown-dk))}
 
-.lt{font-family:var(--serif);font-size:22px;font-weight:700;line-height:1.2;margin-bottom:10px;text-shadow:0 0 12px rgba(255,255,255,.9),0 0 3px #fff}
-.load-status{font-size:14px;font-weight:600;min-height:20px;margin-bottom:9px;color:#333}
+.lt{font-family:var(--serif);font-size:22px;font-weight:700;line-height:1.2;margin-bottom:10px;color:#111;background:rgba(255,255,255,.93);border-radius:10px;padding:10px 12px;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+.load-status{font-size:14px;font-weight:700;min-height:20px;margin-bottom:9px;color:#111}
 .load-track{height:12px;border-radius:8px;overflow:hidden;background:rgb(var(--cream));border:1px solid rgba(var(--brown),.45)}
 .load-fill{height:100%;width:0;background:linear-gradient(90deg,rgb(var(--brown-dk)),rgb(var(--brown)));transition:width .2s linear}
 .load-pct{font-family:var(--serif);font-size:32px;font-weight:700;margin:6px 0 4px}
@@ -332,14 +333,17 @@ document.addEventListener('focusin', e=>{
 document.addEventListener('focusout', ()=> setTimeout(()=>{ window.scrollTo(0,0); fixH(); }, 120));
 
 // ── VTURB VIDEO MANAGEMENT ──
-// Only ONE player exists in the page at a time: the clip on screen is mounted when it
-// starts, and the previous one is paused and removed so it can never talk in the background.
+// The clip on screen plays; the clip(s) that come next are mounted in the background,
+// buffered, muted and held paused, so they start instantly when their turn comes.
 const ACCOUNT = '80d0b89d-7901-4c62-bf15-807e2dab2483';
 const PLAYERS = { v1:'6b21c2680f34e9fc33646741', v2:'6b21c26eb3a501ddaf2d632a', v3:'6b21c27a3ffca7e64ae41b4e',
   v4:'6b21c29046e11fd6c9e382fc', sky:'6b21c26346e11fd6c9e382db', yes:'6b21c2819c3a8bcdeb61cce7',
   no:'6b21c25c6ca72084e2d38dce', v5:'6b21c28b0f34e9fc3364676c', v6:'6b21c2752783dc8c964134f8',
   v7:'6b21c28680ecc477c2dea023', v8:'6b21c29c24b2a6a96c590142' };
-let activeKey = null, prevKey = null, muted = false, playToken = 0;
+// which clips can follow each clip (sky can be answered with yes or no)
+const NEXT = { v1:['v2'], v2:['v3'], v3:['v4'], v4:['sky'], sky:['yes','no'], yes:['v5'], no:['v5'], v5:['v6'], v6:['v7'], v7:['v8'], v8:[] };
+let activeKey = null, muted = false, playToken = 0;
+const mounted = {};
 
 function waiting(on){
   document.body.classList.toggle('waiting', !!on);
@@ -358,21 +362,27 @@ function findVideos(root, out){
   return out;
 }
 const playerOf = key => { const w = key && wrapOf(key); return w ? w.querySelector('vturb-smartplayer') : null; };
-function videoOf(key){
-  const w = key && wrapOf(key); if(!w) return null;
-  return findVideos(w)[0] || null;
+const videoOf = key => { const w = key && wrapOf(key); return w ? (findVideos(w)[0] || null) : null; };
+
+function hold(v){ try{ v.muted = true; if(!v.paused) v.pause(); }catch(e){} }
+
+// as soon as a background player creates its <video>, mute it, hold it and keep it buffering
+function guard(key){
+  let n = 0;
+  (function look(){
+    if(!mounted[key]) return;
+    const v = videoOf(key);
+    if(!v){ if(++n < 400) setTimeout(look, 25); return; }
+    if(v._guarded) return; v._guarded = true;
+    v.preload = 'auto';
+    v.addEventListener('play', ()=>{ if(activeKey !== key) hold(v); });
+    if(activeKey !== key){ hold(v); try{ v.currentTime = 0; }catch(e){} }
+  })();
 }
-function silence(key){
-  const v = videoOf(key);
-  if(v){ try{ v.muted = true; v.pause(); }catch(e){} }
-}
-function unmount(key){
-  const w = key && wrapOf(key); if(!w) return;
-  silence(key);
-  w.classList.remove('on');
-  w.innerHTML = '';
-}
+
 function mount(key){
+  if(mounted[key] || !PLAYERS[key]) return;
+  mounted[key] = true;
   const w = wrapOf(key), id = PLAYERS[key];
   w.innerHTML = '<vturb-smartplayer id="vid-' + id + '"><div class="vturb-player-placeholder" style="position:relative;width:100%;padding:177.78% 0 0;background:#000"></div></vturb-smartplayer>';
   const sc = document.createElement('script');
@@ -380,25 +390,47 @@ function mount(key){
   sc.src = 'https://scripts.converteai.net/' + ACCOUNT + '/players/' + id + '/v4/player.js' + (mount.used[key] ? '?r=' + Date.now() : '');
   mount.used[key] = true;
   w.appendChild(sc);
+  guard(key);
 }
 mount.used = {};
 
-// safety net: anything that isn't the active clip stays silent
+function unmount(key){
+  if(!mounted[key] || key === activeKey) return;
+  findVideos(wrapOf(key)).forEach(hold);
+  mounted[key] = false;
+  wrapOf(key).classList.remove('on');
+  wrapOf(key).innerHTML = '';
+}
+
+// keep only the active clip and the ones that can come right after it
+function tidy(){
+  const keep = new Set([activeKey].concat(NEXT[activeKey] || []));
+  Object.keys(mounted).forEach(k=>{ if(mounted[k] && !keep.has(k)) unmount(k); });
+  (NEXT[activeKey] || []).forEach(mount);
+}
+
+// safety net: nothing but the active clip may ever play
 setInterval(()=>{
   document.querySelectorAll('.vwrap').forEach(w=>{
     if(w.id === 'w-' + activeKey) return;
-    findVideos(w).forEach(v=>{ if(!v.paused){ v.muted = true; v.pause(); } });
+    findVideos(w).forEach(v=>{ if(!v.paused) hold(v); });
   });
-}, 400);
+}, 250);
+
+// load the first clip while the visitor is still on the entry screen
+function preloadFirst(){ activeKey = null; mount('v1'); }
 
 function playClip(key, done){
   if(!key || !PLAYERS[key]){ waiting(false); done && done(); return; }
   const token = ++playToken;
-  const old = activeKey; activeKey = key;
+  const old = activeKey;
+  activeKey = key;
   mount(key);
-  wrapOf(key).classList.add('on');            // visible right away (thumbnail, then video)
-  if(old && old !== key) setTimeout(()=> unmount(old), 450);
+  wrapOf(key).classList.add('on');
+  if(old && old !== key) wrapOf(old).classList.remove('on');
   waiting(true);
+  setTimeout(tidy, 500);                       // drop old clips, start buffering the next ones
+
   let tries = 0, over = false, safety = null, poll = null;
   const finish = ()=>{
     if(over || token !== playToken) return; over = true;
@@ -408,24 +440,20 @@ function playClip(key, done){
   (function go(){
     if(token !== playToken) return;
     const sp = playerOf(key), v = videoOf(key);
-    if(!sp || (!v && typeof sp.play !== 'function')){ if(++tries < 60) return setTimeout(go, 250); return finish(); }
-    try{ sp.play && sp.play(); }catch(e){}
-    if(v){
-      v.loop = false;
-      v.muted = muted;
-      v.addEventListener('ended', finish);     // stays frozen on the last frame
-      const p = v.play();
-      if(p && p.catch) p.catch(()=>{ v.muted = true; v.play().catch(()=>{}); });
-    } else if(!v && ++tries < 60){ setTimeout(go, 250); }
-    // backup end detection through the player API
-    clearInterval(poll);
+    if(!v){ if(++tries < 80) return setTimeout(go, 100); return finish(); }
+    v.loop = false;
+    try{ v.currentTime = 0; }catch(e){}
+    v.muted = muted;
+    v.addEventListener('ended', finish);        // stays frozen on the last frame
+    try{ sp && sp.play && sp.play(); }catch(e){}
+    const p = v.play();
+    if(p && p.catch) p.catch(()=>{ v.muted = true; v.play().catch(()=>{}); });
+    setTimeout(()=>{ if(activeKey === key && !muted) v.muted = false; }, 150);
     poll = setInterval(()=>{
-      const d = Number(sp.duration), t = Number(sp.currentTime);
-      if(d > 0 && t >= d - 0.25 && sp.paused) finish();
+      if(v.ended || (v.duration > 0 && v.currentTime >= v.duration - 0.1 && v.paused)) finish();
     }, 300);
-    clearTimeout(safety);
-    const d = Number(sp.duration) || (v && v.duration) || 90;
-    safety = setTimeout(finish, (isFinite(d) ? d + 8 : 98) * 1000);
+    const d = isFinite(v.duration) && v.duration ? v.duration : 90;
+    safety = setTimeout(finish, (d + 8) * 1000);
   })();
 }
 
@@ -615,6 +643,7 @@ function gotoOffer(){
 }
 
 // ── Gate / Start ──
+preloadFirst();
 $('gateBtn').onclick = ()=>{
   $('gate').style.display = 'none';
   $('muteBtn').hidden = false;
