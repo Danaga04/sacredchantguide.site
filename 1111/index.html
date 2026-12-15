@@ -645,24 +645,30 @@ function startLoading(){
   $('loadTitle').textContent = userName + ", your Divine Manifestation Script is being created...";
   document.body.classList.add('noSpeak');
   show('loading');
-  playClip(CLIPS.loading, null);
 
   const stages = [[0,"Starting transformation..."],[22,"Reading the desires of your heart..."],
     [45,"Aligning your energy with the divine..."],[68,"Breaking spiritual blocks..."],
     [85,"Writing your Sacred Script, word by word..."],[97,"Finalizing your manifestation..."]];
-  let elapsed = 0;
-  const timer = setInterval(()=>{
-    elapsed += 160;
-    const pct = Math.min(100, elapsed/12000*100);
+  const paint = pct=>{
     for(let i=stages.length-1;i>=0;i--){ if(pct >= stages[i][0]){ $('loadStatus').textContent = stages[i][1]; break; } }
     $('loadFill').style.width = pct + "%";
     $('loadPct').textContent = Math.floor(pct) + "%";
-    if(pct >= 100){
-      clearInterval(timer);
-      $('loadStatus').textContent = "Your Divine Manifestation Script is ready ✦";
-      setTimeout(gotoOffer, 1200);
-    }
-  }, 160);
+  };
+  paint(0);
+
+  // the bar follows the final video; the redirect happens only when that video ends
+  let done = false;
+  const timer = setInterval(()=>{
+    const v = videoOf(CLIPS.loading);
+    if(v && v.duration > 0 && isFinite(v.duration)) paint(Math.min(99, v.currentTime / v.duration * 100));
+  }, 200);
+  playClip(CLIPS.loading, ()=>{
+    if(done) return; done = true;
+    clearInterval(timer);
+    paint(100);
+    $('loadStatus').textContent = "Your Divine Manifestation Script is ready ✦";
+    setTimeout(gotoOffer, 800);
+  });
 }
 
 function gotoOffer(){
