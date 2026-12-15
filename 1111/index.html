@@ -364,7 +364,16 @@ function findVideos(root, out){
 const playerOf = key => { const w = key && wrapOf(key); return w ? w.querySelector('vturb-smartplayer') : null; };
 const videoOf = key => { const w = key && wrapOf(key); return w ? (findVideos(w)[0] || null) : null; };
 
-function hold(v){ try{ v.muted = true; if(!v.paused) v.pause(); }catch(e){} }
+const nativePlay = HTMLMediaElement.prototype.play;
+// a held video cannot be started by the vturb script: on phones, a second video starting
+// (even for a moment) steals the audio and pauses the one on screen
+function block(v){
+  if(v._blockSet) { v._blocked = true; return; }
+  v._blockSet = true; v._blocked = true;
+  v.autoplay = false; v.removeAttribute('autoplay');
+  v.play = function(){ return this._blocked ? Promise.resolve() : nativePlay.call(this); };
+}
+function hold(v){ try{ block(v); v._ourPause = true; v.muted = true; if(!v.paused) v.pause(); }catch(e){} }
 
 // as soon as a background player creates its <video>, mute it, hold it and keep it buffering
 function guard(key){
@@ -375,8 +384,8 @@ function guard(key){
     if(!v){ if(++n < 400) setTimeout(look, 25); return; }
     if(v._guarded) return; v._guarded = true;
     v.preload = 'auto';
-    v.addEventListener('play', ()=>{ if(activeKey !== key) hold(v); });
     if(activeKey !== key){ hold(v); try{ v.currentTime = 0; }catch(e){} }
+    v.addEventListener('play', ()=>{ if(activeKey !== key) hold(v); });
   })();
 }
 
@@ -442,13 +451,31 @@ function playClip(key, done){
     const sp = playerOf(key), v = videoOf(key);
     if(!v){ if(++tries < 80) return setTimeout(go, 100); return finish(); }
     v.loop = false;
+    v._blocked = false; v._ourPause = false;
     try{ v.currentTime = 0; }catch(e){}
     v.muted = muted;
     v.addEventListener('ended', finish);        // stays frozen on the last frame
-    try{ sp && sp.play && sp.play(); }catch(e){}
-    const p = v.play();
-    if(p && p.catch) p.catch(()=>{ v.muted = true; v.play().catch(()=>{}); });
+    const start = ()=>{
+      const p = nativePlay.call(v);
+      if(p && p.catch) p.catch(()=>{ v.muted = true; nativePlay.call(v).catch(()=>{}); });
+    };
+    start();
     setTimeout(()=>{ if(activeKey === key && !muted) v.muted = false; }, 150);
+    // watchdog: if something pauses or mutes the clip on screen before it ends, bring it back
+    const isActive = ()=> activeKey === key && token === playToken && !over;
+    const nearEnd = ()=> v.ended || (v.duration > 0 && v.currentTime >= v.duration - 0.25);
+    v.addEventListener('pause', ()=>{
+      if(!isActive() || v._ourPause || nearEnd()) return;
+      setTimeout(()=>{ if(isActive() && v.paused && !nearEnd()) start(); }, 120);
+    });
+    v.addEventListener('volumechange', ()=>{
+      if(isActive() && !muted && v.muted && !v._ourPause) setTimeout(()=>{ if(isActive() && !muted) v.muted = false; }, 50);
+    });
+    const kick = setInterval(()=>{
+      if(!isActive()){ clearInterval(kick); return; }
+      if(v.paused && !nearEnd()) start();
+      if(!muted && v.muted) v.muted = false;
+    }, 1000);
     poll = setInterval(()=>{
       if(v.ended || (v.duration > 0 && v.currentTime >= v.duration - 0.1 && v.paused)) finish();
     }, 300);
@@ -646,6 +673,11 @@ function gotoOffer(){
   try{ window.top.location.href = url; }catch(e){ window.location.href = url; }
 }
 
+document.addEventListener('visibilitychange', ()=>{
+  if(document.hidden) return;
+  const v = videoOf(activeKey);
+  if(v && v.paused && !v.ended && !(v.duration > 0 && v.currentTime >= v.duration - 0.25)) nativePlay.call(v).catch(()=>{});
+});
 // ── Gate / Start ──
 preloadFirst();
 $('gateBtn').onclick = ()=>{
@@ -655,7 +687,7 @@ $('gateBtn').onclick = ()=>{
 };
 $('muteBtn').onclick = ()=>{
   muted = !muted;
-  const v = videoOf(activeKey); if(v) v.muted = muted;
+  const v = videoOf(activeKey); if(v){ v._ourPause = false; v.muted = muted; }
   $('muteBtn').textContent = muted ? '🔇' : '🔊';
 };
 $('startBtn').onclick = ()=>{
