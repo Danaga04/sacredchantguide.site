@@ -304,7 +304,7 @@ let sacredDone = false;
 // ═══════════════════════════════════════════
 // REDIRECT URL — TROQUE PELO SEU LINK DE OFERTA
 // ═══════════════════════════════════════════
-const OFFER_URL = "#SEU-LINK-AQUI";
+const OFFER_URL = "https://sacredchantguide.site/1112";
 
 // ── Keyboard handling ──
 let fullH = 0;
@@ -639,7 +639,11 @@ function startLoading(){
 }
 
 function gotoOffer(){
-  window.location.href = OFFER_URL;
+  // keep the visitor's ad parameters (utm_*, fbclid...) on the offer link
+  let url = OFFER_URL;
+  const q = window.location.search.replace(/^\?/, '');
+  if(q) url += (url.indexOf('?') === -1 ? '?' : '&') + q;
+  try{ window.top.location.href = url; }catch(e){ window.location.href = url; }
 }
 
 // ── Gate / Start ──
