@@ -27,12 +27,11 @@ html.kb-open .panel{max-height:100%}
 html.kb-open .fade-low{height:100%}
 
 /* full-screen video */
-.stage{position:absolute;inset:0;z-index:0;background:#000;container-type:size;overflow:hidden}
-.vwrap{position:absolute;inset:0;opacity:0;transition:opacity .4s ease;pointer-events:none;z-index:0}
+.stage{position:absolute;inset:0;z-index:0;background:#000;overflow:hidden}
+.vwrap{position:absolute;inset:0;opacity:0;transition:opacity .4s ease;pointer-events:none;z-index:0;display:flex;align-items:center;justify-content:center}
 .vwrap.on{opacity:1;z-index:1}
-.vwrap vturb-smartplayer{display:block!important;position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;
-  width:max(100cqw,calc(100cqh * 9 / 16))!important;max-width:none!important;height:auto!important}
-.vwrap video{object-fit:cover!important}
+.vwrap video{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  min-width:100%;min-height:100%;width:auto;height:auto;object-fit:cover}
 
 /* dark fades */
 .fade-top{position:absolute;top:0;left:0;right:0;height:165px;z-index:2;pointer-events:none;
@@ -223,6 +222,26 @@ body.waiting .revealable{opacity:0;transform:translateY(12px);pointer-events:non
 const $ = id => document.getElementById(id);
 const IMG_BASE = 'https://mymichaelguide.com/';
 
+/* ══════════════════════════════════════════════════════════════
+   CONFIGURE YOUR VIDEO PATHS HERE
+   ──────────────────────────────────────────────────────────────
+   Put your .mp4 files in a "videos/" folder next to this HTML.
+   Rename them to match the keys below, or change the paths.
+   ══════════════════════════════════════════════════════════════ */
+const VIDEO_SRC = {
+  v1:  'videos/V1.mp4',
+  v2:  'videos/V2.mp4',
+  v3:  'videos/V3.mp4',
+  v4:  'videos/V4.mp4',
+  sky: 'videos/SKY.mp4',
+  yes: 'videos/YES.mp4',
+  no:  'videos/NO.mp4',
+  v5:  'videos/V5.mp4',
+  v6:  'videos/V6.mp4',
+  v7:  'videos/V7.mp4',
+  v8:  'videos/V8.mp4'
+};
+
 const questions = [
   { type:"number", text:"[NAME], if you looked at your bank account today, how much would you have available?", placeholder:"Enter numbers only (e.g. 1500)" },
   { type:"choice", text:"[NAME], do you feel like you're living the life God dreamed for you?",
@@ -322,12 +341,7 @@ document.addEventListener('focusin', e=>{
 });
 document.addEventListener('focusout', ()=> setTimeout(()=>{ window.scrollTo(0,0); fixH(); }, 120));
 
-// ── VTURB VIDEO MANAGEMENT ──
-const ACCOUNT = '80d0b89d-7901-4c62-bf15-807e2dab2483';
-const PLAYERS = { v1:'6b21c2680f34e9fc33646741', v2:'6b21c26eb3a501ddaf2d632a', v3:'6b21c27a3ffca7e64ae41b4e',
-  v4:'6b21c29046e11fd6c9e382fc', sky:'6b21c26346e11fd6c9e382db', yes:'6b21c2819c3a8bcdeb61cce7',
-  no:'6b21c25c6ca72084e2d38dce', v5:'6b21c28b0f34e9fc3364676c', v6:'6b21c2752783dc8c964134f8',
-  v7:'6b21c28680ecc477c2dea023', v8:'6b21c29c24b2a6a96c590142' };
+// ── SELF-HOSTED VIDEO MANAGEMENT ──
 const NEXT = { v1:['v2'], v2:['v3'], v3:['v4'], v4:['sky'], sky:['yes','no'], yes:['v5'], no:['v5'], v5:['v6'], v6:['v7'], v7:['v8'], v8:[] };
 let activeKey = null, muted = false, playToken = 0;
 const mounted = {};
@@ -336,59 +350,34 @@ function waiting(on){
   document.body.classList.toggle('waiting', !!on);
   $('speaking').hidden = !on;
 }
+
 const wrapOf = key => $('w-' + key);
-function findVideos(root, out){
-  out = out || [];
-  if(!root || !root.querySelectorAll) return out;
-  root.querySelectorAll('*').forEach(e=>{
-    if(e.tagName === 'VIDEO') out.push(e);
-    if(e.shadowRoot) findVideos(e.shadowRoot, out);
-    if(e.renderRoot && e.renderRoot !== e) findVideos(e.renderRoot, out);
-  });
-  return out;
-}
-const playerOf = key => { const w = key && wrapOf(key); return w ? w.querySelector('vturb-smartplayer') : null; };
-const videoOf = key => { const w = key && wrapOf(key); return w ? (findVideos(w)[0] || null) : null; };
 
-const nativePlay = HTMLMediaElement.prototype.play;
-function block(v){
-  if(v._blockSet) { v._blocked = true; return; }
-  v._blockSet = true; v._blocked = true;
-  v.autoplay = false; v.removeAttribute('autoplay');
-  v.play = function(){ return this._blocked ? Promise.resolve() : nativePlay.call(this); };
-}
-function hold(v){ try{ block(v); v._ourPause = true; v.muted = true; if(!v.paused) v.pause(); }catch(e){} }
-
-function guard(key){
-  let n = 0;
-  (function look(){
-    if(!mounted[key]) return;
-    const v = videoOf(key);
-    if(!v){ if(++n < 400) setTimeout(look, 25); return; }
-    if(v._guarded) return; v._guarded = true;
-    v.preload = 'auto';
-    if(activeKey !== key){ hold(v); try{ v.currentTime = 0; }catch(e){} }
-    v.addEventListener('play', ()=>{ if(activeKey !== key) hold(v); });
-  })();
+function videoOf(key){
+  const w = key && wrapOf(key);
+  return w ? w.querySelector('video') : null;
 }
 
 function mount(key){
-  if(mounted[key] || !PLAYERS[key]) return;
+  if(mounted[key] || !VIDEO_SRC[key]) return;
   mounted[key] = true;
-  const w = wrapOf(key), id = PLAYERS[key];
-  w.innerHTML = '<vturb-smartplayer id="vid-' + id + '"><div class="vturb-player-placeholder" style="position:relative;width:100%;padding:177.78% 0 0;background:#000"></div></vturb-smartplayer>';
-  const sc = document.createElement('script');
-  sc.async = true;
-  sc.src = 'https://scripts.converteai.net/' + ACCOUNT + '/players/' + id + '/v4/player.js' + (mount.used[key] ? '?r=' + Date.now() : '');
-  mount.used[key] = true;
-  w.appendChild(sc);
-  guard(key);
+  const w = wrapOf(key);
+  const v = document.createElement('video');
+  v.src = VIDEO_SRC[key];
+  v.playsInline = true;
+  v.setAttribute('playsinline', '');
+  v.setAttribute('webkit-playsinline', '');
+  v.preload = 'auto';
+  v.muted = true;           // start muted for preload
+  v.loop = false;
+  v.style.pointerEvents = 'none';
+  w.appendChild(v);
 }
-mount.used = {};
 
 function unmount(key){
   if(!mounted[key] || key === activeKey) return;
-  findVideos(wrapOf(key)).forEach(hold);
+  const v = videoOf(key);
+  if(v){ v.pause(); v.removeAttribute('src'); v.load(); }
   mounted[key] = false;
   wrapOf(key).classList.remove('on');
   wrapOf(key).innerHTML = '';
@@ -400,17 +389,10 @@ function tidy(){
   (NEXT[activeKey] || []).forEach(mount);
 }
 
-setInterval(()=>{
-  document.querySelectorAll('.vwrap').forEach(w=>{
-    if(w.id === 'w-' + activeKey) return;
-    findVideos(w).forEach(v=>{ if(!v.paused) hold(v); });
-  });
-}, 250);
-
 function preloadFirst(){ activeKey = null; mount('v1'); }
 
 function playClip(key, done){
-  if(!key || !PLAYERS[key]){ waiting(false); done && done(); return; }
+  if(!key || !VIDEO_SRC[key]){ waiting(false); done && done(); return; }
   const token = ++playToken;
   const old = activeKey;
   activeKey = key;
@@ -420,44 +402,62 @@ function playClip(key, done){
   waiting(true);
   setTimeout(tidy, 500);
 
-  let tries = 0, over = false, safety = null, poll = null;
+  // pause old video
+  if(old && old !== key){
+    const ov = videoOf(old);
+    if(ov){ ov.pause(); }
+  }
+
+  let over = false, safety = null, poll = null;
   const finish = ()=>{
     if(over || token !== playToken) return; over = true;
     clearTimeout(safety); clearInterval(poll);
     waiting(false); done && done();
   };
+
   (function go(){
     if(token !== playToken) return;
     const v = videoOf(key);
-    if(!v){ if(++tries < 80) return setTimeout(go, 100); return finish(); }
+    if(!v){ setTimeout(go, 50); return; }
+
     v.loop = false;
-    v._blocked = false; v._ourPause = false;
-    try{ v.currentTime = 0; }catch(e){}
+    v.currentTime = 0;
     v.muted = muted;
-    v.addEventListener('ended', finish);
-    const start = ()=>{
-      const p = nativePlay.call(v);
-      if(p && p.catch) p.catch(()=>{ v.muted = true; nativePlay.call(v).catch(()=>{}); });
+
+    v.addEventListener('ended', finish, {once:true});
+
+    const startPlay = ()=>{
+      const p = v.play();
+      if(p && p.catch) p.catch(()=>{
+        // autoplay blocked — try muted
+        v.muted = true;
+        v.play().catch(()=>{});
+      });
     };
-    start();
-    setTimeout(()=>{ if(activeKey === key && !muted) v.muted = false; }, 150);
-    const isActive = ()=> activeKey === key && token === playToken && !over;
-    const nearEnd = ()=> v.ended || (v.duration > 0 && v.currentTime >= v.duration - 0.25);
+
+    startPlay();
+
+    // unmute after a brief delay if user wants sound
+    setTimeout(()=>{
+      if(activeKey === key && !muted) v.muted = false;
+    }, 150);
+
+    // keep it playing if something pauses it
     v.addEventListener('pause', ()=>{
-      if(!isActive() || v._ourPause || nearEnd()) return;
-      setTimeout(()=>{ if(isActive() && v.paused && !nearEnd()) start(); }, 120);
+      if(activeKey !== key || token !== playToken || over) return;
+      if(v.ended || (v.duration > 0 && v.currentTime >= v.duration - 0.25)) return;
+      setTimeout(()=>{
+        if(activeKey === key && token === playToken && !over && v.paused && !v.ended)
+          startPlay();
+      }, 120);
     });
-    v.addEventListener('volumechange', ()=>{
-      if(isActive() && !muted && v.muted && !v._ourPause) setTimeout(()=>{ if(isActive() && !muted) v.muted = false; }, 50);
-    });
-    const kick = setInterval(()=>{
-      if(!isActive()){ clearInterval(kick); return; }
-      if(v.paused && !nearEnd()) start();
-      if(!muted && v.muted) v.muted = false;
-    }, 1000);
+
+    // poll for end
     poll = setInterval(()=>{
       if(v.ended || (v.duration > 0 && v.currentTime >= v.duration - 0.1 && v.paused)) finish();
     }, 300);
+
+    // safety timeout
     const d = isFinite(v.duration) && v.duration ? v.duration : 90;
     safety = setTimeout(finish, (d + 8) * 1000);
   })();
@@ -655,7 +655,7 @@ function gotoOffer(){
 document.addEventListener('visibilitychange', ()=>{
   if(document.hidden) return;
   const v = videoOf(activeKey);
-  if(v && v.paused && !v.ended && !(v.duration > 0 && v.currentTime >= v.duration - 0.25)) nativePlay.call(v).catch(()=>{});
+  if(v && v.paused && !v.ended && !(v.duration > 0 && v.currentTime >= v.duration - 0.25)) v.play().catch(()=>{});
 });
 
 preloadFirst();
@@ -666,7 +666,7 @@ $('gateBtn').onclick = ()=>{
 };
 $('muteBtn').onclick = ()=>{
   muted = !muted;
-  const v = videoOf(activeKey); if(v){ v._ourPause = false; v.muted = muted; }
+  const v = videoOf(activeKey); if(v){ v.muted = muted; }
   $('muteBtn').textContent = muted ? '🔇' : '🔊';
 };
 $('startBtn').onclick = ()=>{
