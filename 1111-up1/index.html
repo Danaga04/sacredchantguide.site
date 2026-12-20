@@ -26,8 +26,7 @@ body{font-family:var(--sans);color:#fff7e6;-webkit-font-smoothing:antialiased}
 .stage{position:absolute;inset:0;z-index:0;background:#000;overflow:hidden}
 .vwrap{position:absolute;inset:0;opacity:0;transition:opacity .4s ease;pointer-events:none;z-index:0;display:flex;align-items:center;justify-content:center}
 .vwrap.on{opacity:1;z-index:1}
-.vwrap video{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);
-  min-width:100%;min-height:100%;width:auto;height:auto;object-fit:cover}
+.vwrap video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
 
 .fade-top{position:absolute;top:0;left:0;right:0;height:140px;z-index:2;pointer-events:none;
   background:linear-gradient(to bottom,rgba(0,0,0,.85),rgba(0,0,0,.4) 55%,rgba(0,0,0,0))}
@@ -138,7 +137,7 @@ body.waiting .revealable{opacity:0;transform:translateY(12px);pointer-events:non
   color:#fff;background:linear-gradient(180deg,rgb(140,114,68),rgb(var(--brown)));box-shadow:0 5px 0 rgb(var(--brown-dk)),0 0 30px rgba(var(--brown),.3)}
 .gate-s{font-size:13px;color:rgba(var(--cream),.55)}
 
-.top-banner{position:absolute;top:0;left:0;right:0;z-index:8;text-align:center;padding:8px 12px;
+.top-banner{position:absolute;top:0;left:0;right:0;z-index:7;text-align:center;padding:8px 56px;
   background:rgba(10,8,6,.92);border-bottom:1px solid rgba(var(--brown),.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .top-banner .tb-title{font-family:var(--serif);font-size:16px;font-weight:700;color:rgb(var(--cream))}
 .top-banner .tb-sub{font-size:11px;font-weight:600;color:#ff6b6b;letter-spacing:1px;text-transform:uppercase;margin-top:2px}
