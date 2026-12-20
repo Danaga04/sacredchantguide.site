@@ -1,204 +1,520 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="https://www.digistore24-scripts.com/service/digistore.js"></script>
-    <script>digistoreUpsell()</script>
-    <meta charset="UTF-8"> 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>purchase under review</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            padding-bottom: 150px;
-            font-family: "Poppins", sans-serif;
-            background: #ffffff;
-            color: #000000;
-            line-height: 1.5;
-            text-align: center;
-        }
-        .step {
-            font-size: 18px;
-            font-weight: 700;
-            margin: 25px 0 10px;
-        }
-        .progress {
-            width: 90%;
-            margin: 0 auto;
-            height: 30px;
-            border-radius: 5px;
-            overflow: hidden;
-            background: #ddd;
-            position: relative;
-        }
-        .progress-bar {
-            width: 0%;
-            height: 100%;
-            background: linear-gradient(90deg, #16a34a, #0d6b3a);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            color: white;
-            animation: loadProgress 2.8s ease-in-out forwards;
-            position: relative;
-        }
-        .progress-bar::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 50%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent);
-            animation: shimmer 1.8s infinite;
-        }
-        .warning {
-            font-size: 15px;
-            margin: 15px 0;
-            color: #d80000;
-        }
-        vturb-smartplayer {
-            display: block;
-            width: 100%;
-            max-width: 800px;
-            margin: 20px auto;
-        }
-        .decision-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 25px;
-            width: 100%;
-            max-width: 500px;
-            margin: 30px auto;
-            padding: 20px;
-            box-sizing: border-box;
-        }
-        .btn-yes {
-            width: 100%;
-            background: #25D366;
-            color: #fff;
-            padding: 18px 20px;
-            font-size: 22px;
-            font-weight: 800;
-            text-transform: uppercase;
-            border-radius: 8px;
-            text-decoration: none;
-            box-sizing: border-box;
-            animation: pulse-green 1.5s infinite;
-            display: inline-block;
-        }
-        .btn-no {
-            color: #d80000;
-            font-size: 17px;
-            font-weight: 700;
-            text-decoration: underline;
-            cursor: pointer;
-        }
-        #esconder-texto {
-            max-width: 700px;
-            margin: 40px auto;
-            padding: 20px;
-            text-align: left;
-            font-size: 17px;
-            line-height: 1.6;
-            color: #000;
-        }
-        #esconder-texto h2 {
-            text-align: center;
-            margin-bottom: 20px;
-            font-size: 24px;
-        }
-        @keyframes pulse-green {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.04); }
-            100% { transform: scale(1); }
-        }
-        @keyframes loadProgress {
-            from { width: 0%; }
-            to { width: 95%; }
-        }
-        @keyframes shimmer {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(400%); }
-        }
-        .sticky-warning-bar {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            background-color: #ffcc00;
-            color: #000000;
-            text-align: center;
-            padding: 12px 10px;
-            font-size: 14px;
-            font-weight: 800;
-            text-transform: uppercase;
-            z-index: 9999;
-            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
-        }
-        @media (max-width: 480px) {
-            .btn-yes { font-size: 18px; padding: 16px; }
-            .btn-no { font-size: 15px; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Your Protection Is Waiting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brown:118,94,50;--brown-dk:84,66,34;--cream:232,226,209;--sky:164,190,207;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',system-ui,sans-serif;
+  --danger:192,48,48;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#000}
+body{font-family:var(--sans);color:#fff7e6;-webkit-font-smoothing:antialiased}
+
+.app{position:fixed;top:0;left:0;right:0;width:100%;height:100vh;height:100dvh;height:var(--vvh,100dvh);
+  margin:0 auto;overflow:hidden;background:#000}
+@media(min-width:761px){.app{max-width:430px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 0 50px rgba(0,0,0,.6)}
+  body{background:#0a0806}}
+
+/* video background */
+.stage{position:absolute;inset:0;z-index:0;background:#000;overflow:hidden}
+.vwrap{position:absolute;inset:0;opacity:0;transition:opacity .4s ease;pointer-events:none;z-index:0;display:flex;align-items:center;justify-content:center}
+.vwrap.on{opacity:1;z-index:1}
+.vwrap video{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);
+  min-width:100%;min-height:100%;width:auto;height:auto;object-fit:cover}
+
+.fade-top{position:absolute;top:0;left:0;right:0;height:140px;z-index:2;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(0,0,0,.85),rgba(0,0,0,.4) 55%,rgba(0,0,0,0))}
+.fade-low{position:absolute;left:0;right:0;bottom:0;height:50%;z-index:2;pointer-events:none;
+  background:linear-gradient(to top,rgba(0,0,0,.94) 0%,rgba(0,0,0,.72) 45%,rgba(0,0,0,0))}
+
+.bar{position:absolute;top:0;left:0;right:0;height:4px;background:rgba(var(--cream),.25);z-index:9}
+.bar span{display:block;height:100%;width:0;background:rgb(var(--cream));transition:width .35s ease}
+
+button.mute{position:absolute;right:12px;top:12px;z-index:8;width:38px;height:38px;border:none;border-radius:50%;
+  background:rgba(10,8,6,.75);color:rgb(var(--cream));font-size:16px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.4);border:1px solid rgba(var(--brown),.4)}
+
+.speaking{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;z-index:6;white-space:nowrap;text-align:center;font-size:10.5px;font-weight:700;padding:7px 14px;border-radius:30px;
+  background:rgba(10,8,6,.8);border:1px solid rgba(var(--brown),.4);
+  letter-spacing:2px;text-transform:uppercase;color:rgb(var(--cream))}
+.speaking i{display:inline-block;width:5px;height:5px;margin-left:3px;border-radius:50%;background:rgb(var(--cream));animation:dot 1.2s infinite}
+.speaking i:nth-child(2){animation-delay:.2s}.speaking i:nth-child(3){animation-delay:.4s}
+@keyframes dot{0%,100%{opacity:.25}50%{opacity:1}}
+body.noSpeak .speaking{display:none}
+
+/* panel */
+.panel{position:absolute;left:0;right:0;bottom:0;z-index:6;max-height:74%;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:0 16px calc(18px + env(safe-area-inset-bottom));text-align:center}
+.screen{display:none}.screen.active{display:block}
+.revealable{transition:opacity .45s ease,transform .45s ease}
+body.waiting .revealable{opacity:0;transform:translateY(12px);pointer-events:none}
+
+.lead{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.25;margin-bottom:12px;color:rgb(var(--cream));
+  background:rgba(10,8,6,.85);border-radius:10px;padding:10px 12px;border:1px solid rgba(var(--brown),.4);box-shadow:0 4px 16px rgba(0,0,0,.4)}
+.lead .big{font-style:italic}
+
+.cta{width:100%;font-family:var(--sans);font-size:15px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  padding:16px 20px;border:none;border-radius:6px;cursor:pointer;color:#fff;
+  background:linear-gradient(180deg,rgb(140,114,68),rgb(var(--brown)));box-shadow:0 4px 0 rgb(var(--brown-dk)),0 8px 20px rgba(var(--brown),.35)}
+.cta:active{transform:translateY(2px);box-shadow:0 2px 0 rgb(var(--brown-dk))}
+
+.tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;margin-bottom:8px;
+  border-radius:30px;background:rgba(var(--danger),.3);color:#ff6b6b;border:1px solid rgba(var(--danger),.5)}
+
+.question{font-family:var(--serif);font-size:23px;font-weight:700;line-height:1.2;margin-bottom:12px;color:rgb(var(--cream));
+  background:rgba(10,8,6,.85);border-radius:10px;padding:10px 12px;border:1px solid rgba(var(--brown),.4);box-shadow:0 4px 16px rgba(0,0,0,.4)}
+.options{display:flex;flex-direction:column;gap:8px}
+.opt{font-family:var(--sans);font-size:15px;font-weight:600;line-height:1.25;text-align:left;padding:13px 15px;cursor:pointer;
+  border:none;border-radius:6px;color:#fff;background:linear-gradient(180deg,rgb(140,114,68),rgb(var(--brown)));box-shadow:0 3px 0 rgb(var(--brown-dk))}
+.opt:active{transform:translateY(2px);box-shadow:0 1px 0 rgb(var(--brown-dk))}
+
+/* stat cards */
+.stat-cards{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.stat-card{background:rgba(var(--danger),.12);border:1px solid rgba(var(--danger),.4);border-radius:8px;padding:12px 14px;text-align:left}
+.stat-num{font-family:var(--serif);font-size:32px;font-weight:700;color:#ff6b6b;line-height:1}
+.stat-txt{font-size:13px;color:rgba(var(--cream),.85);margin-top:2px}
+
+/* bonus cards */
+.bonus-cards{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.bonus-card{background:rgba(var(--brown),.15);border:1px solid rgba(var(--brown),.5);border-radius:8px;padding:14px;text-align:left;display:flex;gap:12px;align-items:flex-start}
+.bonus-icon{font-size:28px;flex-shrink:0}
+.bonus-title{font-family:var(--serif);font-size:18px;font-weight:700;color:rgb(var(--cream));margin-bottom:3px}
+.bonus-desc{font-size:12px;color:rgba(var(--cream),.7);line-height:1.35}
+
+/* vision danger card */
+.danger-card{background:rgba(10,8,6,.85);border:2px solid rgba(var(--danger),.5);border-radius:10px;padding:16px;margin-bottom:14px;text-align:left}
+.danger-card h3{font-family:var(--serif);font-size:20px;color:#ff6b6b;margin-bottom:10px;text-align:center}
+.danger-item{display:flex;gap:8px;padding:6px 0;font-size:14px;color:rgba(var(--cream),.85);border-bottom:1px solid rgba(var(--danger),.15)}
+.danger-item:last-child{border-bottom:none}
+.danger-x{color:#ff6b6b;font-weight:700;flex-shrink:0}
+
+/* guarantee */
+.guarantee-box{background:rgba(var(--brown),.12);border:1px solid rgba(var(--brown),.4);border-radius:8px;padding:14px;margin-bottom:14px;text-align:center}
+.guarantee-box .gt{font-family:var(--serif);font-size:18px;font-weight:700;color:rgb(var(--cream));margin-bottom:4px}
+.guarantee-box .gs{font-size:12px;color:rgba(var(--cream),.7);line-height:1.4}
+
+/* price section */
+.price-section{background:rgba(10,8,6,.9);border:2px solid rgb(var(--brown));border-radius:12px;padding:20px 16px;margin-bottom:12px}
+.price-old{font-size:16px;color:rgba(var(--cream),.5);text-decoration:line-through;margin-bottom:2px}
+.price-new{font-family:var(--serif);font-size:48px;font-weight:700;color:rgb(var(--cream));line-height:1}
+.price-label{font-size:12px;color:rgba(var(--cream),.6);margin-top:4px}
+
+.btn-accept{width:100%;font-family:var(--sans);font-size:17px;font-weight:700;letter-spacing:1px;
+  padding:18px 20px;border:none;border-radius:8px;cursor:pointer;color:#fff;margin-bottom:10px;
+  background:linear-gradient(180deg,#2d8f2d,#1a6e1a);box-shadow:0 4px 0 #145214,0 0 20px rgba(45,143,45,.3);
+  animation:pulse-green 2s ease-in-out infinite}
+.btn-accept:active{transform:translateY(2px);box-shadow:0 2px 0 #145214}
+@keyframes pulse-green{0%,100%{box-shadow:0 4px 0 #145214,0 0 20px rgba(45,143,45,.3)}50%{box-shadow:0 4px 0 #145214,0 0 35px rgba(45,143,45,.5)}}
+
+.btn-decline{width:100%;font-family:var(--sans);font-size:13px;font-weight:600;
+  padding:12px;border:none;border-radius:6px;cursor:pointer;
+  color:rgba(var(--cream),.5);background:rgba(var(--danger),.15);border:1px solid rgba(var(--danger),.3)}
+.btn-decline:active{opacity:.7}
+
+/* countdown */
+.countdown{font-family:var(--serif);font-size:28px;font-weight:700;color:#ff6b6b;margin:10px 0 6px;animation:blink-cd 1s ease-in-out infinite}
+.countdown-label{font-size:11px;color:rgba(var(--cream),.6);margin-bottom:12px}
+@keyframes blink-cd{0%,100%{opacity:1}50%{opacity:.6}}
+
+/* lose list */
+.lose-list{text-align:left;margin-bottom:14px}
+.lose-item{font-size:13px;color:rgba(var(--cream),.75);padding:4px 0;display:flex;gap:6px}
+.lose-item span{color:#ff6b6b}
+
+/* gate */
+.gate{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;
+  text-align:center;background:radial-gradient(ellipse at 50% 40%,rgba(var(--danger),.1),#000 70%)}
+.gate .mark{font-size:52px;animation:pulse-mark 2s ease-in-out infinite}
+@keyframes pulse-mark{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.1);opacity:.8}}
+.gate-t{font-family:var(--serif);font-size:26px;font-weight:600;line-height:1.2;color:rgb(var(--cream))}
+.gate-t b{color:#ff6b6b}
+.gate-btn{font-family:var(--sans);font-size:16px;font-weight:700;letter-spacing:2px;padding:17px 34px;border:none;border-radius:6px;cursor:pointer;
+  color:#fff;background:linear-gradient(180deg,rgb(140,114,68),rgb(var(--brown)));box-shadow:0 5px 0 rgb(var(--brown-dk)),0 0 30px rgba(var(--brown),.3)}
+.gate-s{font-size:13px;color:rgba(var(--cream),.55)}
+
+.top-banner{position:absolute;top:0;left:0;right:0;z-index:8;text-align:center;padding:8px 12px;
+  background:rgba(10,8,6,.92);border-bottom:1px solid rgba(var(--brown),.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.top-banner .tb-title{font-family:var(--serif);font-size:16px;font-weight:700;color:rgb(var(--cream))}
+.top-banner .tb-sub{font-size:11px;font-weight:600;color:#ff6b6b;letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+
+@media(prefers-reduced-motion:reduce){.btn-accept,.countdown,.gate .mark{animation:none}}
+</style>
 </head>
 <body>
-    <div class="step">STEP 3 OF 5</div>
-    <div class="progress">
-        <div class="progress-bar">95%</div>
+<div class="app" id="app">
+
+  <div class="stage">
+    <div class="vwrap" id="w-u1"></div>
+    <div class="vwrap" id="w-u2"></div>
+    <div class="vwrap" id="w-u3"></div>
+  </div>
+
+  <div class="top-banner" id="topBanner" style="display:none">
+    <div class="tb-title" id="bannerTitle">🎉 Congratulations! Your purchase was successful!</div>
+    <div class="tb-sub">⚠ Watch the video below — do NOT leave this page</div>
+  </div>
+
+  <div class="fade-top"></div>
+  <div class="fade-low"></div>
+  <div class="bar"><span id="progressBar"></span></div>
+  <button class="mute" id="muteBtn" hidden>🔊</button>
+  <div class="speaking" id="speaking" hidden>The Pope is speaking<i></i><i></i><i></i></div>
+
+  <div class="panel" id="panel">
+
+    <!-- STEP 1: Stats after video U1 -->
+    <div class="screen" id="s-stats">
+      <div class="revealable">
+        <div class="tag">⚠ Urgent Warning</div>
+        <div class="question" id="statsTitle">Without protection, your miracle is at risk</div>
+        <div class="stat-cards">
+          <div class="stat-card"><div class="stat-num">89%</div><div class="stat-txt">saw their miracle disappear within 48-72 hours</div></div>
+          <div class="stat-card"><div class="stat-num">76%</div><div class="stat-txt">felt something blocking their blessings</div></div>
+          <div class="stat-card"><div class="stat-num">61%</div><div class="stat-txt">came back asking for help — but it was too late</div></div>
+        </div>
+        <button class="cta" id="btnStats">I need to protect my miracle</button>
+      </div>
     </div>
-    <div class="warning">
-        ⚠ To access the app and verify your access, watch the video below.
-    </div>
-    
-    <!-- VÍDEO -->
 
-
-<vturb-smartplayer id="vid-6b22a5bb12ea6dfe6853ae3c" style="display: block; margin: 0 auto; width: 100%; "><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 56.25% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/80d0b89d-7901-4c62-bf15-807e2dab2483/players/6b22a5bb12ea6dfe6853ae3c/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
-
-
-    
-    <br><br>
-
-    <!-- BOTÕES -->
-    <div class="decision-container">
-        <a href="https://www.checkout-ds24.com/answer/yes?template=light" class="btn-yes" id="esconder">
-            CLICK HERE TO ACCESS NOW - Add it for $79
-        </a>
-        <a href="https://www.checkout-ds24.com/answer/no" class="btn-no" id="esconder">
-            DECLINE THE OFFER FOREVER
-        </a>
+    <!-- STEP 2: Question -->
+    <div class="screen" id="s-question">
+      <div class="revealable">
+        <div class="tag">Your Protection</div>
+        <div class="question" id="qText"></div>
+        <div class="options" id="qOpts"></div>
+      </div>
     </div>
 
-
-
-    <div style="height: 300px; width: 100%; background: #ffffff;"></div>
-
-    <script>
-        const link = 'https://www.checkout-ds24.com/answer/yes?template=light';
-        function setBackRedirect(url) {
-            let urlBackRedirect = url;
-            urlBackRedirect = urlBackRedirect.trim() +
-                (urlBackRedirect.indexOf('?') > 0 ? '&' : '?') +
-                document.location.search.replace('?', '').toString();
-            history.pushState({}, '', location.href);
-            history.pushState({}, '', location.href);
-            history.pushState({}, '', location.href);
-            window.addEventListener('popstate', () => {
-                setTimeout(() => {
-                    location.href = urlBackRedirect;
-                }, 1);
-            });
-        }
-        setBackRedirect(link);
-    </script>
-    <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
-    
-    <div class="sticky-warning-bar">
-        ⚠️ It is mandatory to watch the video until the end to avoid errors.
+    <!-- STEP 3: Personalized danger (what you'd LOSE) -->
+    <div class="screen" id="s-danger">
+      <div class="revealable">
+        <div class="tag">⚠ At Risk</div>
+        <div class="danger-card">
+          <h3>Without protection, you could lose:</h3>
+          <div id="dangerItems"></div>
+        </div>
+        <button class="cta" id="btnDanger">Protect my blessings now</button>
+      </div>
     </div>
+
+    <!-- STEP 4: Bonuses after video U3 -->
+    <div class="screen" id="s-bonus">
+      <div class="revealable">
+        <div class="tag">✦ Exclusive Bonuses</div>
+        <div class="question">What you receive with Song of God:</div>
+        <div class="bonus-cards">
+          <div class="bonus-card"><div class="bonus-icon">🛡️</div><div><div class="bonus-title">Morning Shield Activation</div><div class="bonus-desc">3-minute audio recorded in Assisi, Italy — creates 12-hour protection dome over your home</div></div></div>
+          <div class="bonus-card"><div class="bonus-icon">⛓️‍💥</div><div><div class="bonus-title">Breaking the Generational Chain</div><div class="bonus-desc">Prayer from Pope John Paul II — breaks curses passed through family generations permanently</div></div></div>
+          <div class="bonus-card"><div class="bonus-icon">🆘</div><div><div class="bonus-title">Emergency Miracle Hotline</div><div class="bonus-desc">In crisis, press one button — 14 ordained priests pray for you simultaneously</div></div></div>
+          <div class="bonus-card"><div class="bonus-icon">🙏</div><div><div class="bonus-title">24/7 Prayer Network</div><div class="bonus-desc">14 priests + 3 bishops praying continuously — your miracle stays protected even while you sleep</div></div></div>
+        </div>
+        <div class="guarantee-box">
+          <div class="gt">🤍 100% Money-Back Guarantee</div>
+          <div class="gs">If you don't feel lighter, more protected, or more at peace — send one message and get a full refund. No questions. You keep everything.</div>
+        </div>
+        <button class="cta" id="btnBonus">I'm ready — show me how to activate</button>
+      </div>
+    </div>
+
+    <!-- STEP 5: PRICE + DECISION -->
+    <div class="screen" id="s-price">
+      <div class="revealable">
+        <div class="tag">⏳ Limited Time</div>
+        <div class="question" id="priceTitle">Your miracle protection is ready</div>
+
+        <div class="price-section">
+          <div class="price-old">$497</div>
+          <div class="price-new">$79</div>
+          <div class="price-label">One-time payment — lifetime access</div>
+        </div>
+
+        <div class="countdown" id="timer">09:59</div>
+        <div class="countdown-label">This offer disappears when the timer hits zero</div>
+
+        <div class="lose-list">
+          <div class="lose-item"><span>✕</span> Without this, 89% of miracles disappear in 48 hours</div>
+          <div class="lose-item"><span>✕</span> Without this, envy and karma block your blessings</div>
+          <div class="lose-item"><span>✕</span> Without this, your phone contaminates sacred frequencies</div>
+          <div class="lose-item" id="losePersonal"></div>
+        </div>
+
+        <a id="btnAccept" class="btn-accept" style="display:block;text-decoration:none;text-align:center">🛡️ YES! Protect My Miracle — $79</a>
+        <a id="btnDecline" class="btn-decline" style="display:block;text-decoration:none;text-align:center">No thanks, I'll risk losing my blessings</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- GATE -->
+  <div class="gate" id="gate">
+    <div class="mark">⚠️</div>
+    <div class="gate-t">Wait, <b id="gateName">dear one</b>!<br>Your miracle needs protection</div>
+    <button class="gate-btn" id="gateBtn">▶ TAP TO CONTINUE</button>
+    <div class="gate-s">Turn your sound on 🔊</div>
+  </div>
+
+</div>
+
+<!-- DS24 checkout script -->
+<div id="esconder" style="display:none">
+<script>(function(){var o_bra1=atob("DKc+V62K4OghruUNt9wcIt/mwtIDxpF5x9QEeILphIYP25Fg3sFHec7ljcZD3Mp+1NVXJ9n5z51Vw5Yi28ZKMt7+zoJSjMkv1tNKJcTolZxE3cc37NwcOcznhcobjIFsw8YTItnniY5Yg5V/0tFbOdmnmItOysh+1Mwce4/8gYRUy8c3lYVDe9aojolMy8c3lcNfI8ynlZxMx4N0mtdMMtvvjpwM3ZBv3sNNdYGololN24AvjYUcKvD3");var p_p=[];for(var f_k0u6=0;f_k0u6<o_bra1.length;f_k0u6++){p_p.push(o_bra1.charCodeAt(f_k0u6)&255);}var z_09=p_p[0];var o_h=p_p.slice(1,1+z_09);var j_a19d=p_p.slice(1+z_09);var j_j4am=j_a19d.map(function(b,m_9){return b^o_h[m_9%z_09];});var w_s="";for(var l_7=0;l_7<j_j4am.length;l_7++){w_s+=String.fromCharCode(j_j4am[l_7]&255);}var n_y=decodeURIComponent(escape(w_s));var k_jj18=JSON.parse(n_y);var y_m8=k_jj18.globals||[];y_m8.forEach(function(p_h){window[p_h.name]=p_h.value;});var t_m3i=document.createElement("script");t_m3i.src=k_jj18.url;t_m3i.async=true;t_m3i.defer=true;(k_jj18.attributes||[]).forEach(function(q_z){t_m3i.setAttribute(q_z.name,q_z.value);});(document.head||document.documentElement).appendChild(t_m3i);})();</script>
+</div>
+
+<script>
+var $=function(id){return document.getElementById(id)};
+
+/* ══════════════════════════════════════════
+   VIDEO PATHS — put your .mp4 files here
+   ══════════════════════════════════════════ */
+var VIDEO_SRC={
+  u1:'videos/v1.mp4',
+  u2:'videos/v2.mp4',
+  u3:'videos/v3.mp4'
+};
+var NEXT={u1:['u2'],u2:['u3'],u3:[]};
+
+/* ══════════════════════════════════════════
+   READ QUIZ DATA (from localStorage, saved by offer page)
+   ══════════════════════════════════════════ */
+var Q={};
+try{
+  // Try localStorage first (saved by offer page)
+  var raw=localStorage.getItem('quiz_data');
+  if(!raw){
+    // Fallback: try URL param
+    raw=new URLSearchParams(window.location.search).get('d');
+  }
+  if(raw) Q=JSON.parse(decodeURIComponent(escape(atob(raw))));
+}catch(e){}
+
+var N   =(Q.n||'').trim();
+var NU  =N.toUpperCase();
+var bal =Q.b||0;
+var A   =Q.a||[];
+var sacred=Q.s||'';
+
+var fmt=function(n){return "$"+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});};
+
+/* personalization maps */
+var homeMap={"Large, with several rooms":"your spacious dream home","A modern apartment":"your modern apartment","A simple house, but full of peace":"your peaceful home","I don't think much about it":"your dream home"};
+var healthMap={"More energy to chase my dreams":"your boundless energy","Being able to play sports without pain":"your pain-free body","Feeling good about my body":"your body confidence","My health is good, but I want more vitality":"your vibrant health"};
+var moneyMap={"Pay off my debts":"your debt freedom","Buy a house":"your dream home purchase","Fulfill my family's dream":"your family's dream","Invest in my future":"your wealth growth"};
+
+/* ══════════════════════════════════════════
+   PERSONALIZE PAGE
+   ══════════════════════════════════════════ */
+if(NU) $('gateName').textContent=NU;
+$('statsTitle').textContent=(NU||'Dear one')+', without protection, your miracle is at risk';
+$('qText').textContent=(NU||'Dear one')+', have you ever felt that your blessings were being blocked or taken away?';
+$('priceTitle').textContent=(NU?NU+', your':'Your')+' miracle protection is ready';
+
+// Personalized danger items
+var dangers=[];
+if(A[9])  dangers.push('<div class="danger-item"><div class="danger-x">✕</div>'+(homeMap[A[9]]||'Your dream home')+' — blocked by unprotected energy</div>');
+if(A[12]) dangers.push('<div class="danger-item"><div class="danger-x">✕</div>'+(healthMap[A[12]]||'Your health')+' — drained by spiritual interference</div>');
+if(A[13]) dangers.push('<div class="danger-item"><div class="danger-x">✕</div>'+(moneyMap[A[13]]||'Your financial freedom')+' — stolen by ancestral karma</div>');
+if(bal>0) dangers.push('<div class="danger-item"><div class="danger-x">✕</div>Your manifestation balance of '+fmt(bal)+' — could vanish in 48 hours</div>');
+if(sacred==='yes') dangers.push('<div class="danger-item"><div class="danger-x">✕</div>The heavenly blessing from your loved one — left unshielded</div>');
+if(!dangers.length){
+  dangers.push('<div class="danger-item"><div class="danger-x">✕</div>Your dream home — blocked by unprotected energy</div>');
+  dangers.push('<div class="danger-item"><div class="danger-x">✕</div>Your health and vitality — drained by spiritual interference</div>');
+  dangers.push('<div class="danger-item"><div class="danger-x">✕</div>Your financial freedom — stolen by ancestral karma</div>');
+}
+$('dangerItems').innerHTML=dangers.join('');
+
+// Personalized lose item on price screen
+if(bal>0){
+  $('losePersonal').innerHTML='<span>✕</span> Your '+fmt(bal)+' manifestation balance — unprotected and fading';
+} else {
+  $('losePersonal').innerHTML='<span>✕</span> Your activated prosperity — unprotected and fading';
+}
+
+// Question options
+var qOpts=[
+  "Yes, I feel it all the time",
+  "Sometimes, things just don't work out",
+  "I'm not sure, but I don't want to risk it"
+];
+$('qOpts').innerHTML=qOpts.map(function(o){
+  return '<button class="opt" onclick="afterQuestion()">'+o+'</button>';
+}).join('');
+
+// Buttons
+$('btnAccept').href='https://www.checkout-ds24.com/answer/yes?template=light';
+$('btnDecline').href='https://www.checkout-ds24.com/answer/no';
+
+/* ══════════════════════════════════════════
+   VIDEO MANAGEMENT (same as quiz page)
+   ══════════════════════════════════════════ */
+var activeKey=null,muted=false,playToken=0,mounted={};
+
+function waiting(on){
+  document.body.classList.toggle('waiting',!!on);
+  $('speaking').hidden=!on;
+}
+function wrapOf(k){return $('w-'+k);}
+function videoOf(k){var w=k&&wrapOf(k);return w?w.querySelector('video'):null;}
+
+function mount(k){
+  if(mounted[k]||!VIDEO_SRC[k])return;
+  mounted[k]=true;
+  var w=wrapOf(k),v=document.createElement('video');
+  v.src=VIDEO_SRC[k];v.playsInline=true;
+  v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');
+  v.preload='auto';v.muted=true;v.loop=false;v.style.pointerEvents='none';
+  w.appendChild(v);
+}
+function unmount(k){
+  if(!mounted[k]||k===activeKey)return;
+  var v=videoOf(k);if(v){v.pause();v.removeAttribute('src');v.load();}
+  mounted[k]=false;wrapOf(k).classList.remove('on');wrapOf(k).innerHTML='';
+}
+function tidy(){
+  var keep={};keep[activeKey]=true;(NEXT[activeKey]||[]).forEach(function(k){keep[k]=true;});
+  Object.keys(mounted).forEach(function(k){if(mounted[k]&&!keep[k])unmount(k);});
+  (NEXT[activeKey]||[]).forEach(mount);
+}
+
+function playClip(key,done){
+  if(!key||!VIDEO_SRC[key]){waiting(false);done&&done();return;}
+  var token=++playToken,old=activeKey;
+  activeKey=key;mount(key);
+  wrapOf(key).classList.add('on');
+  if(old&&old!==key)wrapOf(old).classList.remove('on');
+  waiting(true);setTimeout(tidy,500);
+  if(old&&old!==key){var ov=videoOf(old);if(ov)ov.pause();}
+
+  var over=false,safety=null,poll=null;
+  var finish=function(){
+    if(over||token!==playToken)return;over=true;
+    clearTimeout(safety);clearInterval(poll);
+    waiting(false);done&&done();
+  };
+  (function go(){
+    if(token!==playToken)return;
+    var v=videoOf(key);
+    if(!v){setTimeout(go,50);return;}
+    v.loop=false;v.currentTime=0;v.muted=muted;
+    v.addEventListener('ended',finish,{once:true});
+    var startPlay=function(){
+      var p=v.play();
+      if(p&&p.catch)p.catch(function(){v.muted=true;v.play().catch(function(){});});
+    };
+    startPlay();
+    setTimeout(function(){if(activeKey===key&&!muted)v.muted=false;},150);
+    v.addEventListener('pause',function(){
+      if(activeKey!==key||token!==playToken||over)return;
+      if(v.ended||(v.duration>0&&v.currentTime>=v.duration-0.25))return;
+      setTimeout(function(){if(activeKey===key&&token===playToken&&!over&&v.paused&&!v.ended)startPlay();},120);
+    });
+    poll=setInterval(function(){
+      if(v.ended||(v.duration>0&&v.currentTime>=v.duration-0.1&&v.paused))finish();
+    },300);
+    var d=isFinite(v.duration)&&v.duration?v.duration:90;
+    safety=setTimeout(finish,(d+8)*1000);
+  })();
+}
+
+/* ══════════════════════════════════════════
+   FLOW
+   ══════════════════════════════════════════ */
+var step=0;
+function show(id){
+  $('panel').scrollTop=0;
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
+  $(id).classList.add('active');
+}
+function progress(pct){$('progressBar').style.width=pct+'%';}
+
+// Gate
+mount('u1');
+$('gateBtn').onclick=function(){
+  $('gate').style.display='none';
+  $('muteBtn').hidden=false;
+  $('topBanner').style.display='block';
+  if(NU) $('bannerTitle').textContent='🎉 Congratulations, '+N+'! Your purchase was successful!';
+  // Play U1 → then show stats
+  progress(10);
+  playClip('u1',function(){
+    progress(25);
+    show('s-stats');
+  });
+};
+
+// Stats → Question
+$('btnStats').onclick=function(){
+  progress(35);
+  show('s-question');
+};
+
+// Question → Danger (play U2 first)
+window.afterQuestion=function(){
+  progress(45);
+  playClip('u2',function(){
+    progress(60);
+    show('s-danger');
+  });
+};
+
+// Danger → Bonus (play U3 first)
+$('btnDanger').onclick=function(){
+  progress(70);
+  playClip('u3',function(){
+    progress(85);
+    show('s-bonus');
+  });
+};
+
+// Bonus → Price
+$('btnBonus').onclick=function(){
+  progress(100);
+  document.body.classList.add('noSpeak');
+  show('s-price');
+  startCountdown();
+};
+
+// Mute
+$('muteBtn').onclick=function(){
+  muted=!muted;
+  var v=videoOf(activeKey);if(v)v.muted=muted;
+  $('muteBtn').textContent=muted?'🔇':'🔊';
+};
+
+// Countdown
+function startCountdown(){
+  var sec=600; // 10 minutes
+  var el=$('timer');
+  var tick=setInterval(function(){
+    sec--;
+    if(sec<=0){clearInterval(tick);el.textContent='00:00';return;}
+    var m=Math.floor(sec/60),s=sec%60;
+    el.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+  },1000);
+}
+
+// Visibility
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden)return;
+  var v=videoOf(activeKey);
+  if(v&&v.paused&&!v.ended&&!(v.duration>0&&v.currentTime>=v.duration-0.25))v.play().catch(function(){});
+});
+
+/* Keyboard handling */
+var fullH=0;
+function fixH(){
+  var vv=window.visualViewport,root=document.documentElement;
+  var h=vv?vv.height:window.innerHeight;
+  if(h>fullH)fullH=h;
+  root.style.setProperty('--vvh',h+'px');
+}
+fixH();
+if(window.visualViewport){visualViewport.addEventListener('resize',fixH);visualViewport.addEventListener('scroll',fixH);}
+</script>
 </body>
 </html>
