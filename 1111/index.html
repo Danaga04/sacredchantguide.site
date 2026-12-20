@@ -521,6 +521,7 @@ function renderQuestion(){
 }
 
 function afterAnswer(){
+  saveQuiz();
   const key = unlockAfter[current];
   if(key) showUnlock(key, advance); else advance();
 }
@@ -540,6 +541,7 @@ function sacredQuestion(){
     const b = document.createElement('button'); b.className = "opt"; b.textContent = txt;
     b.onclick = ()=>{
       answers.sacred = k;
+      saveQuiz();
       body.innerHTML = "";
       playClip(k, ()=> showBlessing(k));
     };
@@ -562,6 +564,7 @@ function countUp(el, from, to){
 function showBlessing(k){
   const before = balanceValue;
   balanceValue = before + BLESS_BONUS;
+  saveQuiz();
   const sub = k === 'yes'
     ? "Your loved one in heaven just sent you a blessing — and it was added to your account."
     : "Heaven's shield now covers everyone you love — and a blessing was added to your account.";
@@ -645,8 +648,9 @@ function startLoading(){
   });
 }
 
-function gotoOffer(){
-  let url = OFFER_URL;
+// Packs everything the person entered so far and keeps it in this browser
+// (read later by the offer page and the upsell). Never breaks the quiz if storage is blocked.
+function packQuiz(){
   const data = {
     n: userName,
     b: balanceValue,
@@ -654,7 +658,16 @@ function gotoOffer(){
     s: answers.sacred || '',
     u: unlocked
   };
-  const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+  return btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+}
+function saveQuiz(){
+  try{ localStorage.setItem('quiz_data', packQuiz()); }catch(e){}
+}
+
+function gotoOffer(){
+  let url = OFFER_URL;
+  const encoded = packQuiz();
+  saveQuiz();
   url += (url.indexOf('?') === -1 ? '?' : '&') + 'd=' + encodeURIComponent(encoded);
   const q = window.location.search.replace(/^\?/, '');
   if(q) url += '&' + q;
@@ -682,6 +695,7 @@ $('startBtn').onclick = ()=>{
   const v = $('nameInput').value.trim();
   if(v === ""){ $('nameInput').focus(); return; }
   userName = v; $('nameInput').blur();
+  saveQuiz();
   show('affirmation');
   playClip(CLIPS.affirm, null);
 };
