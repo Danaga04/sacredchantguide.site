@@ -219,16 +219,25 @@ var fmt=function(n){return "$"+Number(n).toLocaleString('en-US',{minimumFraction
    DECODE ALL QUIZ DATA FROM URL
    ══════════════════════════════════════════ */
 var Q={};
-try{
-  var raw=new URLSearchParams(window.location.search).get('d');
-  if(raw) Q=JSON.parse(decodeURIComponent(escape(atob(raw))));
-}catch(e){}
+(function(){
+  var fromUrl=null,saved=null;
+  try{fromUrl=new URLSearchParams(window.location.search).get('d');}catch(e){}
+  try{saved=localStorage.getItem('quiz_data');}catch(e){}
+  [fromUrl,saved].some(function(raw){
+    if(!raw)return false;
+    try{
+      Q=JSON.parse(decodeURIComponent(escape(atob(raw))))||{};
+      try{localStorage.setItem('quiz_data',raw);}catch(e){} // keep it for the upsell
+      return true;
+    }catch(e){Q={};return false;}
+  });
+})();
 
-var N      = (Q.n||'').trim();
+var N      = String(Q.n||'').replace(/[<>&"'`]/g,'').trim().slice(0,40);
 var NU     = N.toUpperCase();
-var bal    = Q.b||0;
-var A      = Q.a||[];
-var sacred = Q.s||'';
+var bal    = Number(Q.b)>0 ? Number(Q.b) : 0;
+var A      = Array.isArray(Q.a) ? Q.a : [];
+var sacred = (Q.s==='yes'||Q.s==='no') ? Q.s : '';
 
 /* ── Personalization maps ── */
 var homeMap={
