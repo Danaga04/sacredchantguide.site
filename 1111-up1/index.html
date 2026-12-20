@@ -147,6 +147,46 @@ body.waiting .revealable{opacity:0;transform:translateY(12px);pointer-events:non
 .top-banner .tb-title{font-family:var(--serif);font-size:16px;font-weight:700;color:rgb(var(--cream))}
 .top-banner .tb-sub{font-size:11px;font-weight:600;color:#ff6b6b;letter-spacing:1px;text-transform:uppercase;margin-top:2px}
 
+/* ═══ READABILITY: solid dark panel + bold modern type on every screen between videos ═══ */
+.screen.active{background:rgba(8,6,4,.95);border:1px solid rgba(var(--brown),.55);border-radius:14px;
+  padding:14px 12px 12px;box-shadow:0 -6px 30px rgba(0,0,0,.6);transition:background .3s,border-color .3s}
+body.waiting .screen.active{background:transparent;border-color:transparent;box-shadow:none}
+.panel{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+
+.tag{font-family:var(--sans);font-size:11px;font-weight:900;letter-spacing:1px;padding:5px 12px;
+  background:#c62828;color:#fff;border:none}
+.question,.lead{font-family:var(--sans);font-size:21px;font-weight:800;line-height:1.25;color:#fff;
+  background:none;border:none;box-shadow:none;padding:2px 2px 0;margin-bottom:12px}
+.opt{font-size:16px;font-weight:800}
+
+.stat-card{background:#1a1310;border:1px solid rgba(var(--danger),.6);display:flex;align-items:center;gap:12px;padding:10px 12px}
+.stat-num{font-family:var(--sans);font-size:30px;font-weight:900;color:#ff5252;min-width:72px}
+.stat-txt{font-size:15px;font-weight:700;color:#fff;margin:0;line-height:1.3}
+
+.bonus-card{background:#1c1610;border:1px solid rgba(var(--brown),.7);padding:12px}
+.bonus-title{font-family:var(--sans);font-size:16px;font-weight:900;color:#f3c34e}
+.bonus-desc{font-size:13px;font-weight:600;color:#fff;opacity:.9}
+
+.danger-card{background:#1a1310;border:2px solid rgba(var(--danger),.7)}
+.danger-card h3{font-family:var(--sans);font-size:18px;font-weight:900;color:#ff5252}
+.danger-item{font-size:15px;font-weight:700;color:#fff;padding:8px 0}
+.danger-x{color:#ff5252;font-weight:900}
+
+.guarantee-box{background:#1c1610;border:1px solid rgba(var(--brown),.7)}
+.guarantee-box .gt{font-family:var(--sans);font-size:16px;font-weight:900;color:#6fdc6f}
+.guarantee-box .gs{font-size:13px;font-weight:600;color:#fff;opacity:.9}
+
+.price-section{background:#1c1610}
+.price-old{font-family:var(--sans);font-size:18px;font-weight:700;color:rgba(255,255,255,.6)}
+.price-new{font-family:var(--sans);font-size:52px;font-weight:900;color:#fff}
+.price-label{font-size:13px;font-weight:700;color:rgba(255,255,255,.75)}
+.countdown{font-family:var(--sans);font-size:30px;font-weight:900;color:#ff5252}
+.countdown-label{font-size:13px;font-weight:700;color:rgba(255,255,255,.8)}
+.lose-item{font-size:14px;font-weight:700;color:#fff}
+.lose-item span{color:#ff5252;font-weight:900}
+.btn-accept{font-size:18px;font-weight:900}
+.btn-decline{font-size:14px;font-weight:700;color:rgba(255,255,255,.75)}
+
 @media(prefers-reduced-motion:reduce){.btn-accept,.countdown,.gate .mark{animation:none}}
 </style>
 </head>
@@ -286,31 +326,33 @@ var VIDEO_SRC={
 var NEXT={u1:['u2'],u2:['u3'],u3:[]};
 
 /* ══════════════════════════════════════════
-   READ QUIZ DATA (from localStorage, saved by offer page)
+   READ QUIZ DATA (saved in this browser by the quiz and the offer page;
+   if nothing is there, the page just uses generic text)
    ══════════════════════════════════════════ */
 var Q={};
-try{
-  // Try localStorage first (saved by offer page)
-  var raw=localStorage.getItem('quiz_data');
-  if(!raw){
-    // Fallback: try URL param
-    raw=new URLSearchParams(window.location.search).get('d');
-  }
-  if(raw) Q=JSON.parse(decodeURIComponent(escape(atob(raw))));
-}catch(e){}
+(function(){
+  var fromUrl=null,saved=null;
+  try{fromUrl=new URLSearchParams(window.location.search).get('d');}catch(e){}
+  try{saved=localStorage.getItem('quiz_data');}catch(e){}
+  [fromUrl,saved].some(function(raw){
+    if(!raw)return false;
+    try{Q=JSON.parse(decodeURIComponent(escape(atob(raw))))||{};return true;}
+    catch(e){Q={};return false;}
+  });
+})();
 
-var N   =(Q.n||'').trim();
+var N   =String(Q.n||'').replace(/[<>&"'`]/g,'').trim().slice(0,40);
 var NU  =N.toUpperCase();
-var bal =Q.b||0;
-var A   =Q.a||[];
-var sacred=Q.s||'';
+var bal =Number(Q.b)>0?Number(Q.b):0;
+var A   =Array.isArray(Q.a)?Q.a:[];
+var sacred=(Q.s==='yes'||Q.s==='no')?Q.s:'';
 
 var fmt=function(n){return "$"+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});};
 
 /* personalization maps */
-var homeMap={"Large, with several rooms":"your spacious dream home","A modern apartment":"your modern apartment","A simple house, but full of peace":"your peaceful home","I don't think much about it":"your dream home"};
-var healthMap={"More energy to chase my dreams":"your boundless energy","Being able to play sports without pain":"your pain-free body","Feeling good about my body":"your body confidence","My health is good, but I want more vitality":"your vibrant health"};
-var moneyMap={"Pay off my debts":"your debt freedom","Buy a house":"your dream home purchase","Fulfill my family's dream":"your family's dream","Invest in my future":"your wealth growth"};
+var homeMap={"Large, with several rooms":"Your spacious dream home","A modern apartment":"Your modern apartment","A simple house, but full of peace":"Your peaceful home","I don't think much about it":"Your dream home"};
+var healthMap={"More energy to chase my dreams":"Your boundless energy","Being able to play sports without pain":"Your pain-free body","Feeling good about my body":"Your body confidence","My health is good, but I want more vitality":"Your vibrant health"};
+var moneyMap={"Pay off my debts":"Your debt freedom","Buy a house":"Your dream home purchase","Fulfill my family's dream":"Your family's dream","Invest in my future":"Your wealth growth"};
 
 /* ══════════════════════════════════════════
    PERSONALIZE PAGE
