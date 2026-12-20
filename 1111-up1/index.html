@@ -6,7 +6,7 @@
 <title>Your Protection Is Waiting</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --brown:118,94,50;--brown-dk:84,66,34;--cream:232,226,209;--sky:164,190,207;
@@ -129,13 +129,18 @@ body.waiting .revealable{opacity:0;transform:translateY(12px);pointer-events:non
 /* gate */
 .gate{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;
   text-align:center;background:radial-gradient(ellipse at 50% 40%,rgba(var(--danger),.1),#000 70%)}
-.gate .mark{font-size:52px;animation:pulse-mark 2s ease-in-out infinite}
-@keyframes pulse-mark{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.1);opacity:.8}}
-.gate-t{font-family:var(--serif);font-size:26px;font-weight:600;line-height:1.2;color:rgb(var(--cream))}
-.gate-t b{color:#ff6b6b}
-.gate-btn{font-family:var(--sans);font-size:16px;font-weight:700;letter-spacing:2px;padding:17px 34px;border:none;border-radius:6px;cursor:pointer;
+.gate>*:not(canvas){position:relative;z-index:1}
+#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.gate-congrats{font-family:var(--sans);font-size:38px;font-weight:900;line-height:1;letter-spacing:-1px;color:#f3c34e;
+  text-transform:uppercase;white-space:nowrap;text-shadow:0 0 24px rgba(243,195,78,.35);animation:pop-in .6s ease both}
+.gate-ok{font-family:var(--sans);font-size:15px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#6fdc6f;margin-top:-8px}
+@keyframes pop-in{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+.gate-t{font-family:var(--sans);font-size:21px;font-weight:800;line-height:1.25;color:#fff;margin-top:8px}
+.gate-t b{color:#ff6b6b;font-weight:900}
+.gate-btn{font-family:var(--sans);font-size:17px;font-weight:900;letter-spacing:1px;padding:18px 36px;border:none;border-radius:8px;cursor:pointer;
   color:#fff;background:linear-gradient(180deg,rgb(140,114,68),rgb(var(--brown)));box-shadow:0 5px 0 rgb(var(--brown-dk)),0 0 30px rgba(var(--brown),.3)}
-.gate-s{font-size:13px;color:rgba(var(--cream),.55)}
+.gate-s{font-family:var(--sans);font-size:14px;font-weight:700;color:rgba(255,255,255,.7)}
+@media(max-width:380px){.gate-congrats{font-size:32px}}
 
 .top-banner{position:absolute;top:0;left:0;right:0;z-index:7;text-align:center;padding:8px 56px;
   background:rgba(10,8,6,.92);border-bottom:1px solid rgba(var(--brown),.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
@@ -252,10 +257,12 @@ body.waiting .revealable{opacity:0;transform:translateY(12px);pointer-events:non
 
   <!-- GATE -->
   <div class="gate" id="gate">
-    <div class="mark">⚠️</div>
+    <canvas id="confetti"></canvas>
+    <div class="gate-congrats">Congratulations!</div>
+    <div class="gate-ok">Your purchase was successful</div>
     <div class="gate-t">Wait, <b id="gateName">dear one</b>!<br>Your miracle needs protection</div>
-    <button class="gate-btn" id="gateBtn">▶ TAP TO CONTINUE</button>
-    <div class="gate-s">Turn your sound on 🔊</div>
+    <button class="gate-btn" id="gateBtn">TAP TO CONTINUE</button>
+    <div class="gate-s">Turn your sound on</div>
   </div>
 
 </div>
@@ -431,9 +438,43 @@ function show(id){
 }
 function progress(pct){$('progressBar').style.width=pct+'%';}
 
+// Confetti: one quick burst from both sides, falls once, then stops
+var confettiOn=true;
+function confettiBurst(){
+  var c=$('confetti');if(!c)return;
+  var ctx=c.getContext('2d'),P=[],dpr=Math.min(window.devicePixelRatio||1,2);
+  var W=c.clientWidth,H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  var cols=['#f3c34e','#e8e2d1','#a4becf','#6fdc6f','#ff6b6b','#ffffff','#c9a24e'];
+  function shoot(fromLeft){
+    for(var i=0;i<70;i++){
+      var ang=(fromLeft?-1:1)*(0.12+Math.random()*0.5); // angle from vertical
+      var sp=12+Math.random()*9;
+      P.push({x:fromLeft?-5:W+5,y:H*0.88,vx:-Math.sin(ang)*sp,vy:-Math.cos(ang)*sp,
+        w:6+Math.random()*6,h:9+Math.random()*8,r:Math.random()*6.28,vr:-.25+Math.random()*.5,
+        col:cols[(Math.random()*cols.length)|0]});
+    }
+  }
+  shoot(true);shoot(false);
+  (function loop(){
+    if(!confettiOn){ctx.clearRect(0,0,W,H);return;}
+    ctx.clearRect(0,0,W,H);
+    var alive=0;
+    for(var i=0;i<P.length;i++){var p=P[i];
+      p.vy+=0.32;p.vx*=0.96;p.vy=Math.min(p.vy,4.5);
+      p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+      if(p.y<H+30){alive++;
+        ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.col;
+        ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r)));ctx.restore();}
+    }
+    if(alive)requestAnimationFrame(loop);else ctx.clearRect(0,0,W,H);
+  })();
+}
+setTimeout(confettiBurst,250);
+
 // Gate
 mount('u1');
 $('gateBtn').onclick=function(){
+  confettiOn=false;
   $('gate').style.display='none';
   $('muteBtn').hidden=false;
   $('topBanner').style.display='block';
