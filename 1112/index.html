@@ -190,7 +190,8 @@ h2{font-family:var(--serif);font-size:30px;color:rgb(var(--brown-dk));margin:34p
       <div class="foot-links">
         <a>Terms of Use</a> <a>Privacy Policy</a> <a>Refund Policy</a> <a>Support</a>
       </div>
-     
+      <div class="foot-legal">Your Company Name &middot; Address Here<br>Digital product delivered by email after purchase.</div>
+      <div class="foot-disc">Educational and inspirational content. Results vary from person to person. This is not financial, medical, or professional advice.</div>
     </footer>
   </div>
 
@@ -407,7 +408,7 @@ try{
     nameSize:   .40,             // altura da letra do nome (fração da altura da placa)
     nameMaxW:   .84,             // largura máxima do nome (fração da largura da placa)
     nameTilt:   -2,              // inclinação do nome, em graus (efeito escrito à mão)
-    timeOffset: 0,               // se o vídeo na vturb começar antes/depois, ajustar aqui (segundos)
+    timeOffset: -0.052,          // medido no player da vturb: a imagem dela fica ~52 ms atrás do tempo informado (conversão 24→30 qps)
     leadDuration: 101.06,        // duração do trecho do Jesus no vídeo original (velocidade normal)
     bakedSpeed:  'auto',         // 'auto' = descobre sozinho se o ARQUIVO foi acelerado (ex.: 1.1); a velocidade 1.1x do player não precisa de ajuste
     nameFallback:  'Beloved',
@@ -438,7 +439,7 @@ try{
   var CUT = TRK.cuts;
   function segOf(f){ var g=0; for(var k=0;k<CUT.length;k++) if(f>=CUT[k]) g=k+1; return g; }
   function cornersAt(t){
-    var x = t * TRK.fps + 1e-3, f0 = Math.floor(x), fr = x - f0;
+    var x = t * TRK.fps + 1e-3, f0 = Math.floor(x), fr = 0;   /* quadro a quadro, igual ao que o vídeo mostra (sem adiantar) */
     if(f0 < 0){ f0 = 0; fr = 0; } if(f0 >= N-1){ f0 = N-1; fr = 0; }
     var f1 = Math.min(f0+1, N-1);
     if(segOf(f0) !== segOf(f1)){ if(fr > .5) f0 = f1; fr = 0; }
