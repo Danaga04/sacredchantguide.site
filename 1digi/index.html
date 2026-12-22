@@ -202,23 +202,53 @@
     <div style="height: 300px; width: 100%; background: #ffffff;"></div>
 
     <script>
-        // Countdown 2 minutos
+        // Countdown 2 minutos — só inicia quando id="esconder" ficar visível
         let totalSeconds = 120;
+        let countdownStarted = false;
         const countdownDisplay = document.getElementById('countdown-display');
+        const esconderElements = document.querySelectorAll('#esconder');
 
-        const countdownInterval = setInterval(function() {
-            totalSeconds--;
-            const minutes = Math.floor(totalSeconds / 60);
-            const seconds = totalSeconds % 60;
-            countdownDisplay.textContent =
-                String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
+        function startCountdown() {
+            if (countdownStarted) return;
+            countdownStarted = true;
 
-            if (totalSeconds <= 0) {
-                clearInterval(countdownInterval);
-                countdownDisplay.textContent = '00:00';
-                countdownDisplay.style.animation = 'none';
+            const countdownInterval = setInterval(function() {
+                totalSeconds--;
+                const minutes = Math.floor(totalSeconds / 60);
+                const seconds = totalSeconds % 60;
+                countdownDisplay.textContent =
+                    String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
+
+                if (totalSeconds <= 0) {
+                    clearInterval(countdownInterval);
+                    countdownDisplay.textContent = '00:00';
+                }
+            }, 1000);
+        }
+
+        // Observa quando qualquer elemento com id="esconder" fica visível
+        const observer = new MutationObserver(function() {
+            for (const el of esconderElements) {
+                const style = window.getComputedStyle(el);
+                if (style.display !== 'none' && style.visibility !== 'hidden' && style.opacity !== '0') {
+                    startCountdown();
+                    observer.disconnect();
+                    return;
+                }
             }
-        }, 1000);
+        });
+
+        observer.observe(document.body, { attributes: true, childList: true, subtree: true });
+
+        // Checa também imediatamente caso já estejam visíveis
+        for (const el of esconderElements) {
+            const style = window.getComputedStyle(el);
+            if (style.display !== 'none' && style.visibility !== 'hidden' && style.opacity !== '0') {
+                startCountdown();
+                observer.disconnect();
+                break;
+            }
+        }
     </script>
 
     <script>
