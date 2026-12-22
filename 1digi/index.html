@@ -4,7 +4,7 @@
     <script src="https://www.digistore24-scripts.com/service/digistore.js"></script>
     <script>digistoreUpsell()</script>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>purchase under review</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -145,21 +145,30 @@
             position: fixed;
             bottom: 0;
             left: 0;
-            width: 100%;
+            right: 0;
+            width: auto;
+            box-sizing: border-box;
+            margin: 0;
             background-color: #ffcc00;
             color: #000000;
             text-align: center;
-            padding: 12px 10px;
+            padding: 12px 14px;
+            padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
             font-size: 14px;
+            line-height: 1.35;
             font-weight: 800;
             text-transform: uppercase;
-            z-index: 9999;
+            overflow-wrap: break-word;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+            z-index: 2147483647;
             box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
         }
         @media (max-width: 480px) {
             .btn-yes { font-size: 18px; padding: 16px; }
             .btn-no { font-size: 15px; }
             .countdown-timer { font-size: 28px; }
+            .sticky-warning-bar { font-size: 12px; padding-top: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
         }
     </style>
 </head>
