@@ -3,7 +3,7 @@
 <head>
     <script src="https://www.digistore24-scripts.com/service/digistore.js"></script>
     <script>digistoreUpsell()</script>
-    <meta charset="UTF-8"> 
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>purchase under review</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -111,6 +111,23 @@
             margin-bottom: 20px;
             font-size: 24px;
         }
+        .countdown-container {
+            margin: 20px auto;
+            max-width: 500px;
+            padding: 15px 20px;
+        }
+        .countdown-text {
+            font-size: 16px;
+            font-weight: 700;
+            color: #d80000;
+            margin-bottom: 8px;
+        }
+        .countdown-timer {
+            font-size: 36px;
+            font-weight: 800;
+            color: #d80000;
+            letter-spacing: 2px;
+        }
         @keyframes pulse-green {
             0% { transform: scale(1); }
             50% { transform: scale(1.04); }
@@ -142,6 +159,7 @@
         @media (max-width: 480px) {
             .btn-yes { font-size: 18px; padding: 16px; }
             .btn-no { font-size: 15px; }
+            .countdown-timer { font-size: 28px; }
         }
     </style>
 </head>
@@ -153,14 +171,14 @@
     <div class="warning">
         ⚠ To access the app and verify your access, watch the video below.
     </div>
-    
+
     <!-- VÍDEO -->
 
 
 <vturb-smartplayer id="vid-6af706d7504e9e302adc763d" style="display: block; margin: 0 auto; width: 100%; "><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 56.25% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/80d0b89d-7901-4c62-bf15-807e2dab2483/players/6af706d7504e9e302adc763d/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
-    
 
-    
+
+
     <br><br>
 
     <!-- BOTÕES -->
@@ -169,13 +187,39 @@
             CLICK HERE TO ACCESS NOW
         </a>
         <a href="https://www.checkout-ds24.com/answer/no" class="btn-no" id="esconder">
-            REFUSE AND PAY FULL AMOUNT LATER 
+            REFUSE AND PAY FULL AMOUNT LATER
         </a>
+    </div>
+
+    <!-- COUNTDOWN -->
+    <div class="countdown-container" id="esconder">
+        <div class="countdown-text">⚠ HURRY! Click the green button before the offer expires:</div>
+        <div class="countdown-timer" id="countdown-display">02:00</div>
     </div>
 
 
 
     <div style="height: 300px; width: 100%; background: #ffffff;"></div>
+
+    <script>
+        // Countdown 2 minutos
+        let totalSeconds = 120;
+        const countdownDisplay = document.getElementById('countdown-display');
+
+        const countdownInterval = setInterval(function() {
+            totalSeconds--;
+            const minutes = Math.floor(totalSeconds / 60);
+            const seconds = totalSeconds % 60;
+            countdownDisplay.textContent =
+                String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
+
+            if (totalSeconds <= 0) {
+                clearInterval(countdownInterval);
+                countdownDisplay.textContent = '00:00';
+                countdownDisplay.style.animation = 'none';
+            }
+        }, 1000);
+    </script>
 
     <script>
         const link = 'https://faithinyou.site/sacredchant/';
@@ -196,7 +240,7 @@
         setBackRedirect(link);
     </script>
     <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
-    
+
     <div class="sticky-warning-bar">
         ⚠️ It is mandatory to watch the video until the end to avoid errors.
     </div>
