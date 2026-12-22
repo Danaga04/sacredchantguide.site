@@ -506,7 +506,9 @@ try{
      Nos cortes de cena (tempos conhecidos) compara o brilho de um quadro para o outro e descobre
      em qual instante o corte aparece de verdade neste player/celular. Ajusta CFG.timeOffset sozinho. */
   var CAL = { lo:-0.3, hi:0.4, n:0, prev:null, cv:null, cx:null, ok:true };
-  var EXTRA = (function(){ var m = /[?&]jpoff=(-?[\d.]+)/.exec(location.search); return m ? parseFloat(m[1]) : 0; })();
+  /* iPhone/iPad: medido no aparelho do Pedro (21/dez) — a camada precisa andar 130 ms à frente do computador */
+  var IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var EXTRA = (function(){ var m = /[?&]jpoff=(-?[\d.]+)/.exec(location.search); return m ? parseFloat(m[1]) : (IOS ? 0.13 : 0); })();
   function calib(v, m){
     if(!CAL.ok || CAL.n >= 6) return;
     var ct = null;
