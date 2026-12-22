@@ -80,28 +80,15 @@
             width: 100%;
             background: #25D366;
             color: #fff;
-            padding: 20px 20px;
+            padding: 18px 20px;
             font-size: 22px;
             font-weight: 800;
-            text-transform: none;
+            text-transform: uppercase;
             border-radius: 8px;
             text-decoration: none;
             box-sizing: border-box;
             animation: pulse-green 1.5s infinite;
             display: inline-block;
-            line-height: 1.3;
-        }
-        .reassurance {
-            font-size: 14px;
-            color: #444;
-            margin-top: 8px;
-            font-weight: 600;
-            text-align: center;
-            line-height: 1.5;
-        }
-        .reassurance .lock-icon {
-            color: #16a34a;
-            margin-right: 4px;
         }
         .btn-no {
             color: #d80000;
@@ -132,13 +119,13 @@
         .countdown-text {
             font-size: 16px;
             font-weight: 700;
-            color: #b8860b;
+            color: #d80000;
             margin-bottom: 8px;
         }
         .countdown-timer {
             font-size: 36px;
             font-weight: 800;
-            color: #b8860b;
+            color: #d80000;
             letter-spacing: 2px;
         }
         @keyframes pulse-green {
@@ -154,10 +141,24 @@
             0% { transform: translateX(-100%); }
             100% { transform: translateX(400%); }
         }
+        .sticky-warning-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #ffcc00;
+            color: #000000;
+            text-align: center;
+            padding: 12px 10px;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            z-index: 9999;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+        }
         @media (max-width: 480px) {
             .btn-yes { font-size: 18px; padding: 16px; }
-            .btn-no { font-size: 14px; }
-            .reassurance { font-size: 13px; }
+            .btn-no { font-size: 15px; }
             .countdown-timer { font-size: 28px; }
         }
     </style>
@@ -168,7 +169,7 @@
         <div class="progress-bar">95%</div>
     </div>
     <div class="warning">
-        ⚠️ It is mandatory to watch the video until the end to avoid errors.
+        ⚠ To access the app and verify your access, watch the video below.
     </div>
 
     <!-- VÍDEO -->
@@ -183,22 +184,14 @@
     <!-- BOTÕES -->
     <div class="decision-container">
         <a href="https://www.checkout-ds24.com/answer/yes?template=light" class="btn-yes" id="esconder">
-            YES! CLICK HERE TO ACCESS NOW - ADD FOR $69
+            CLICK HERE TO ACCESS NOW FOR $69
         </a>
-        <div class="reassurance" id="esconder">
-            <span class="lock-icon">🔒</span> No need to re-enter your card.<br>
-            Charged once. Protected by our 60-day money-back guarantee.
-        </div>
         <a href="https://www.checkout-ds24.com/answer/no" class="btn-no" id="esconder">
-            No thanks, Refuse and pay full amount later
+            REFUSE AND PAY FULL AMOUNT LATER
         </a>
     </div>
 
-    <!-- COUNTDOWN -->
-    <div class="countdown-container" id="esconder">
-        <div class="countdown-text">⚠ HURRY! Click the green button before the offer expires:</div>
-        <div class="countdown-timer" id="countdown-display">02:00</div>
-    </div>
+
 
 
 
@@ -274,5 +267,8 @@
     </script>
     <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
 
+    <div class="sticky-warning-bar">
+        ⚠️ It is mandatory to watch the video until the end to avoid errors.
+    </div>
 </body>
 </html>
