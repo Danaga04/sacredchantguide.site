@@ -190,7 +190,8 @@ h2{font-family:var(--serif);font-size:30px;color:rgb(var(--brown-dk));margin:34p
       <div class="foot-links">
         <a>Terms of Use</a> <a>Privacy Policy</a> <a>Refund Policy</a> <a>Support</a>
       </div>
-    
+      <div class="foot-legal">Your Company Name &middot; Address Here<br>Digital product delivered by email after purchase.</div>
+      <div class="foot-disc">Educational and inspirational content. Results vary from person to person. This is not financial, medical, or professional advice.</div>
     </footer>
   </div>
 
@@ -501,16 +502,55 @@ try{
 
   /* ── sincronia: desenhar no mesmo instante em que cada quadro vai para a tela ── */
   var hasRVFC = ('requestVideoFrameCallback' in HTMLVideoElement.prototype), frameVideo = null;
-  var lastCT = -1, lastCTAt = 0;
+  /* ── calibração automática: mede, no próprio aparelho, quanto a imagem do vídeo está atrasada ──
+     Nos cortes de cena (tempos conhecidos) compara o brilho de um quadro para o outro e descobre
+     em qual instante o corte aparece de verdade neste player/celular. Ajusta CFG.timeOffset sozinho. */
+  var CAL = { lo:-0.3, hi:0.4, n:0, prev:null, cv:null, cx:null, ok:true };
+  var EXTRA = (function(){ var m = /[?&]jpoff=(-?[\d.]+)/.exec(location.search); return m ? parseFloat(m[1]) : 0; })();
+  function calib(v, m){
+    if(!CAL.ok || CAL.n >= 6) return;
+    var ct = null;
+    for(var i=0;i<TRK.cuts.length;i++){ var c = TRK.cuts[i] / TRK.fps; if(Math.abs(m - c) < 0.35){ ct = c; break; } }
+    if(ct === null){ CAL.prev = null; return; }
+    var s = 0;
+    try{
+      if(!CAL.cv){ CAL.cv = document.createElement('canvas'); CAL.cv.width = 8; CAL.cv.height = 8; CAL.cx = CAL.cv.getContext('2d', { willReadFrequently:true }); }
+      CAL.cx.drawImage(v, 0, 0, 8, 8);
+      var d = CAL.cx.getImageData(0, 0, 8, 8).data;
+      for(var k=0;k<d.length;k+=4) s += d[k] + d[k+1] + d[k+2];
+      s /= 64;
+    }catch(e){ CAL.ok = false; return; }
+    var p = CAL.prev; CAL.prev = { m:m, s:s };
+    if(!p || m <= p.m || m - p.m > 0.07) return;
+    if(Math.abs(s - p.s) > 20){
+      var lo = Math.max(CAL.lo, p.m - ct), hi = Math.min(CAL.hi, m - ct);
+      if(lo < hi){ CAL.lo = lo; CAL.hi = hi; CAL.n++; CFG.timeOffset = -(lo + hi) / 2; }
+    }
+  }
+  if(/[?&]jpdebug/.test(location.search)){
+    var dbg = document.createElement('div');
+    dbg.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:2147483647;background:rgba(0,0,0,.75);color:#0f0;font:12px monospace;padding:6px 8px;border-radius:6px;pointer-events:none;white-space:pre';
+    document.body.appendChild(dbg);
+    setInterval(function(){
+      var v = cached;
+      dbg.textContent = 'atraso medido: ' + Math.round(-CFG.timeOffset*1000) + ' ms  (cortes: ' + CAL.n + (CAL.ok ? '' : ', sem leitura') + ')\n' +
+        'ajuste extra: ' + Math.round(EXTRA*1000) + ' ms   rVFC: ' + (hasRVFC ? 'sim' : 'nao') + '\n' +
+        (v ? ('video ' + v.videoWidth + 'x' + v.videoHeight + '  vel ' + v.playbackRate + '  t ' + v.currentTime.toFixed(2)) : 'sem video');
+    }, 400);
+  }
+
+  var lastCT = -1, lastCTAt = 0, lastRVFC = 0;
   function hookFrames(v){
     frameVideo = v;
     if(!hasRVFC) return;
     var cb = function(now, meta){
       if(frameVideo !== v) return;
-      draw(v, meta.mediaTime);
-      v.requestVideoFrameCallback(cb);
+      v.requestVideoFrameCallback(cb);          /* registra o próximo antes, para a corrente nunca parar */
+      lastRVFC = performance.now();
+      try{ calib(v, meta.mediaTime * scale); draw(v, meta.mediaTime); }catch(e){}
     };
     v.requestVideoFrameCallback(cb);
+    v.__jpcb = cb;
     v.addEventListener('playing', function(){ if(!inPreview(v)) started = true; draw(v, v.currentTime); });
     v.addEventListener('seeked', function(){ draw(v, v.currentTime); });
   }
@@ -560,7 +600,7 @@ try{
     mediaTime = mediaTime * scale;
     if(!v.paused && !inPreview(v)) started = true;
     if(inPreview(v)){ started = false; hide(); return; }
-    var t = mediaTime + CFG.timeOffset;
+    var t = mediaTime + CFG.timeOffset + EXTRA;
     if(!started || v.ended || t >= CFG.end){ hide(); return; }
     if(Date.now() - lastFit > 2000){ fitName(); lastFit = Date.now(); }
     var b = frameBox(v);
@@ -584,7 +624,11 @@ try{
     requestAnimationFrame(tick);
     var v = getVideo();
     if(!v){ hide(); return; }
-    if(!hasRVFC || v.paused || v.seeking) draw(v, hasRVFC ? (v.currentTime || 0) : estTime(v));
+    /* vigia: se o celular parar de avisar os quadros (troca de qualidade, aba em segundo plano, etc.),
+       continua desenhando pelo relógio e religa o aviso de quadros */
+    var stalled = hasRVFC && !v.paused && !v.seeking && performance.now() - lastRVFC > 250;
+    if(stalled && v.__jpcb && performance.now() - lastRVFC > 1000){ lastRVFC = performance.now() - 300; try{ v.requestVideoFrameCallback(v.__jpcb); }catch(e){} }
+    if(!hasRVFC || v.paused || v.seeking || stalled){ try{ draw(v, (hasRVFC && !stalled) ? (v.currentTime || 0) : estTime(v)); }catch(e){} }
     else {
       var b = frameBox(v);
       layer.style.left = (b.r.left + window.scrollX) + 'px'; layer.style.top = (b.r.top + window.scrollY) + 'px';
