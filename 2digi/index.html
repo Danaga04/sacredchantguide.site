@@ -3,8 +3,8 @@
 <head>
     <script src="https://www.digistore24-scripts.com/service/digistore.js"></script>
     <script>digistoreUpsell()</script>
-    <meta charset="UTF-8"> 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>purchase under review</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -29,7 +29,7 @@
             height: 30px;
             border-radius: 5px;
             overflow: hidden;
-            background: #333;
+            background: #333333;
             position: relative;
         }
         .progress-bar {
@@ -80,33 +80,20 @@
             width: 100%;
             background: #25D366;
             color: #fff;
-            padding: 20px 20px;
+            padding: 18px 20px;
             font-size: 22px;
             font-weight: 800;
-            text-transform: none;
+            text-transform: uppercase;
             border-radius: 8px;
             text-decoration: none;
             box-sizing: border-box;
             animation: pulse-green 1.5s infinite;
             display: inline-block;
-            line-height: 1.3;
-        }
-        .reassurance {
-            font-size: 14px;
-            color: #ccc;
-            margin-top: 8px;
-            font-weight: 600;
-            text-align: center;
-            line-height: 1.5;
-        }
-        .reassurance .lock-icon {
-            color: #25D366;
-            margin-right: 4px;
         }
         .btn-no {
             color: #ff4444;
-            font-size: 15px;
-            font-weight: 600;
+            font-size: 17px;
+            font-weight: 700;
             text-decoration: underline;
             cursor: pointer;
         }
@@ -117,7 +104,7 @@
             text-align: left;
             font-size: 17px;
             line-height: 1.6;
-            color: #ddd;
+            color: #ffffff;
         }
         #esconder-texto h2 {
             text-align: center;
@@ -131,7 +118,7 @@
         }
         @keyframes loadProgress {
             from { width: 0%; }
-            to { width: 95%; }
+            to { width: 97%; }
         }
         @keyframes shimmer {
             0% { transform: translateX(-100%); }
@@ -141,67 +128,88 @@
             position: fixed;
             bottom: 0;
             left: 0;
-            right: 0;
-            width: auto;
-            box-sizing: border-box;
-            margin: 0;
+            width: 100%;
             background-color: #ffcc00;
             color: #000000;
             text-align: center;
-            padding: 12px 14px;
-            padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+            padding: 12px 10px;
             font-size: 14px;
-            line-height: 1.35;
             font-weight: 800;
             text-transform: uppercase;
-            overflow-wrap: break-word;
-            -webkit-text-size-adjust: 100%;
-            text-size-adjust: 100%;
-            z-index: 2147483647;
+            z-index: 9999;
             box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+        }
+        .btn-yellow {
+            width: 100%;
+            max-width: 500px;
+            background: #ffcc00;
+            color: #000000;
+            padding: 18px 20px;
+            font-size: 22px;
+            font-weight: 800;
+            text-transform: uppercase;
+            border-radius: 8px;
+            text-decoration: none;
+            box-sizing: border-box;
+            animation: pulse-yellow 1.5s infinite;
+            display: inline-block;
+            margin: 30px auto;
+        }
+        @keyframes pulse-yellow {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+            100% { transform: scale(1); }
         }
         @media (max-width: 480px) {
             .btn-yes { font-size: 18px; padding: 16px; }
             .btn-no { font-size: 15px; }
-            .sticky-warning-bar { font-size: 12px; padding-top: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+            .btn-yellow { font-size: 18px; padding: 16px; }
         }
     </style>
 </head>
 <body>
     <div class="step">STEP 4 OF 4</div>
     <div class="progress">
-        <div class="progress-bar">95%</div>
+        <div class="progress-bar">97%</div>
     </div>
     <div class="warning">
-        ⚠️ It is mandatory to watch the video until the end to avoid errors.
+        ⚠ To access the app and verify your access, watch the video below.
     </div>
-    
-    <!-- VÍDEO -->
-  
 
-    <vturb-smartplayer id="vid-6a6cd694b6e0b7d03f66dcfe" style="display: block; margin: 0 auto; width: 100%; "><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 56.25% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/80d0b89d-7901-4c62-bf15-807e2dab2483/players/6a6cd694b6e0b7d03f66dcfe/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
-    
-    
-    
+    <!-- VÍDEO -->
+   <vturb-smartplayer id="vid-6a6cd694b6e0b7d03f66dcfe" style="display: block; margin: 0 auto; width: 100%; "><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 56.25% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/80d0b89d-7901-4c62-bf15-807e2dab2483/players/6a6cd694b6e0b7d03f66dcfe/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
+
     <br><br>
 
     <!-- BOTÕES -->
     <div class="decision-container">
-        <a href="https://www.checkout-ds24.com/answer/yes?template=light" class="btn-yes" id="esconder">
-            YES! BUY NOW AND ACCESS APP for $79
+        <a href="https://www.checkout-ds24.com/answer/yes?template=light" class="btn-yes" id="esder">
+            CLICK HERE TO ACCESS NOW for $79
         </a>
-        <div class="reassurance" id="esconder">
-            <span class="lock-icon">🔒</span> One click – no need to re-enter your card.<br>
-            Charged once. Protected by our 60-day money-back guarantee.
+        <a href="https://www.checkout-ds24.com/answer/no" class="btn-no" id="esder">
+            Decline the offer and pay the full amount later (+$299)
+        </a>
+    </div>
+
+    <!-- TEXTO DA ORAÇÃO COM ID ESCONDER -->
+    <div id="esconder">
+        <div id="esconder-texto">
+            <h2>The Miraculous Prayer of Saint Michael the Archangel</h2>
+            <p>For centuries, the Prayer of Saint Michael the Archangel has been a divine shield against darkness. Now, for a limited time, you can unlock its full power to heal physical, emotional, and spiritual diseases that modern medicine cannot touch.</p>
+            <p>This is not just a prayer – it is a sacred weapon. Countless believers have experienced immediate protection, deliverance from evil attacks, and the breaking of generational curses. Whether you face anxiety, unexplainable fatigue, or spiritual oppression, Saint Michael's intercession brings heavenly defense directly into your life.</p>
+            <p>Imagine waking up tomorrow feeling completely renewed – free from the weight that has been crushing your spirit. This prayer has the authority to cast out demonic influences, shield your home, and restore peace to your heart. The Archangel stands ready to fight for you.</p>
+            <p>By claiming this offer today for just <strong>$79</strong>, you receive the complete guided prayer and protection protocol. Do not let another night pass under attack. Your breakthrough is one prayer away.</p>
         </div>
-        <a href="https://www.checkout-ds24.com/answer/no" class="btn-no" id="esconder">
-            DECLINE THE OFFER AND PAY THE FULL AMOUNT LATER
-        </a>
     </div>
 
 
 
-   
+    <!-- BOTÃO AMARELO -->
+    <div style="text-align: center; padding: 0 20px;">
+        <a href="https://www.checkout-ds24.com/answer/yes?template=light" class="btn-yellow">
+            CLICK HERE TO ACCESS NOW for $79
+        </a>
+    </div>
 
     <div style="height: 300px; width: 100%; background: #000000;"></div>
 
@@ -224,9 +232,9 @@
         setBackRedirect(link);
     </script>
     <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
-    
+
     <div class="sticky-warning-bar">
-        ⚠️ Watch the video until the end to see this special offer.
+        ⚠️ It is mandatory to watch the video until the end to avoid errors.
     </div>
 </body>
 </html>
