@@ -30,6 +30,7 @@ html.kb-open .fade-low{height:100%}
 .stage{position:absolute;inset:0;z-index:0;background:#000;overflow:hidden}
 .vwrap{position:absolute;inset:0;opacity:0;transition:opacity .4s ease;pointer-events:none;z-index:0;display:flex;align-items:center;justify-content:center}
 .vwrap.on{opacity:1;z-index:1}
+#w-idle{opacity:1;z-index:0}
 .vwrap video{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);
   min-width:100%;min-height:100%;width:auto;height:auto;object-fit:cover}
 
@@ -147,16 +148,12 @@ body.waiting .revealable{opacity:0;transform:translateY(12px);pointer-events:non
 <div class="app" id="app">
 
   <div class="stage" id="stage">
+    <div class="vwrap" id="w-idle"><video id="idleVid" src="V1/videos/IDLE.mp4" muted loop playsinline webkit-playsinline preload="auto" autoplay></video></div>
     <div class="vwrap" id="w-v1"></div>
     <div class="vwrap" id="w-v2"></div>
     <div class="vwrap" id="w-v3"></div>
     <div class="vwrap" id="w-v4"></div>
-    <div class="vwrap" id="w-sky"></div>
-    <div class="vwrap" id="w-yes"></div>
-    <div class="vwrap" id="w-no"></div>
     <div class="vwrap" id="w-v5"></div>
-    <div class="vwrap" id="w-v6"></div>
-    <div class="vwrap" id="w-v7"></div>
     <div class="vwrap" id="w-v8"></div>
   </div>
 
@@ -174,7 +171,7 @@ body.waiting .revealable{opacity:0;transform:translateY(12px);pointer-events:non
   </div>
   <div class="strip" id="strip"></div>
 
-  <div class="speaking" id="speaking" hidden>The Pope is speaking<i></i><i></i><i></i></div>
+  <div class="speaking" id="speaking" hidden>Father Thomas is speaking<i></i><i></i><i></i></div>
 
   <div class="panel" id="panel">
     <div class="screen active" id="entrance">
@@ -233,60 +230,31 @@ const VIDEO_SRC = {
   v2:  'V1/videos/V2.mp4',
   v3:  'V1/videos/V3.mp4',
   v4:  'V1/videos/V4.mp4',
-  sky: 'V1/videos/SKY.mp4',
-  yes: 'V1/videos/YES.mp4',
-  no:  'V1/videos/NO.mp4',
   v5:  'V1/videos/V5.mp4',
-  v6:  'V1/videos/V6.mp4',
-  v7:  'V1/videos/V7.mp4',
   v8:  'V1/videos/V8.mp4'
 };
+// IDLE.mp4 (Father Thomas silent, looking at the screen) loops underneath while the person answers.
 
 const questions = [
   { type:"number", text:"[NAME], if you looked at your bank account today, how much would you have available?", placeholder:"Enter numbers only (e.g. 1500)" },
   { type:"choice", text:"[NAME], do you feel like you're living the life God dreamed for you?",
     options:["Yes, but I know I can live more","No, I feel I'm far from it","Sometimes I wonder about this..."] },
-  { type:"choice", text:"How often do you feel an emptiness in your chest... as if something is missing?",
-    options:["Every day","A few times a week","Rarely"] },
   { type:"choice", text:"Do you feel stuck in the same negative cycles for years?",
     options:["Yes, it feels like a loop","Sometimes I feel this","I'm not sure"] },
-  { type:"choice", text:"If the life you live today was the direct result of your own choices... would you be satisfied?",
-    options:["No, I want to change","More or less","Yes, but I want more"] },
   { type:"choice", text:"How many times have you asked God for a sign to change your life?",
     options:["Many times","A few times","I don't usually ask for signs","This is my first time"] },
   { type:"choice", text:"[NAME], if today were your final faith test… what would you do right now?",
     options:["I would take action like someone who believes in miracles","I'd take a small, scared step... but still take a step","I'd stay frozen... one more time... just like the other times I gave up"] },
   { type:"choice", text:"Do you believe God can transform your life with just one single decision from you?",
     options:["Yes, absolutely","I have doubts","I don't know"] },
-  { type:"choice", text:"Are you willing to make TODAY your day of faith and responsibility for your new life?",
-    options:["Yes, I'm ready","I need a clearer sign","No"] },
-  { type:"choice", text:"If God gave you the chance to win your dream home… what would it look like?",
-    options:["Large, with several rooms","A modern apartment","A simple house, but full of peace","I don't think much about it"] },
-  { type:"choice", text:"What car do you imagine parked in front of your ideal home?",
-    options:["A luxury SUV","A comfortable sedan","A simple but reliable car","I don't care about cars"] },
-  { type:"choice", text:"What is your family life like today?",
-    options:["I feel there's a lack of unity","I miss someone special","I have a good family, but we can be happier","I don't think much about it"] },
-  { type:"choice", text:"If you could wake up tomorrow with perfect health… what would be different?",
-    options:["More energy to chase my dreams","Being able to play sports without pain","Feeling good about my body","My health is good, but I want more vitality"] },
-  { type:"choice", text:"If you received a large sum of money today… what would you do first?",
-    options:["Pay off my debts","Buy a house","Fulfill my family's dream","Invest in my future"] },
-  { type:"choice", text:"Imagine that 30 days from now, your life is 100% transformed. Which of these images represents your future?",
-    options:["Luxury home and financial freedom","Perfect health and vitality","Happy family and love","Travel and new experiences"] },
   { type:"choice", text:"Do you feel there's something spiritual or emotional blocking you?",
     options:["Yes, a weight I can't explain","Sometimes I feel this","No"] },
-  { type:"choice", text:"Which of these statements best describes you?",
-    options:["I feel cursed, nothing ever works out for me","My life has never been easy","I don't feel worthy","I lack energy and motivation"] },
-  { type:"choice", text:"Do you accept to be part of a group of people who decided to create their dream life through the power of faith?",
-    options:["Yes, I accept","I'm not sure","I need to think about it"] },
-  { type:"choice", text:"If you could change just one thing right now... what would it be?",
-    options:["My financial situation","My relationships","My health","My purpose in life"] },
-  { type:"choice", text:"If God gave you the chance to start over today… would you accept?",
-    options:["Yes, without hesitation","Yes, but with some fear","I'm not ready"] },
+  { type:"choice", text:"Are you willing to make TODAY your day of faith and responsibility for your new life?",
+    options:["Yes, I'm ready","I need a clearer sign","No"] },
 ];
 function tagFor(i){
-  if(i<=5) return "Financial Awakening";
-  if(i<=8) return "Faith & Commitment";
-  if(i<=14) return "Vision & Desire";
+  if(i<=3) return "Financial Awakening";
+  if(i<=5) return "Faith & Commitment";
   return "Breaking Blocks";
 }
 
@@ -302,16 +270,16 @@ const ACH = {
   boost:     { name:"100x Boost", img:"100x-boost.jpg", sub:"⚡ Your Manifestation Power Just Multiplied by 100x", btn:"⚡ Continue Evolution" },
   blocks:    { name:"Blocks Broken", img:"blocks-broken.jpg", sub:"🔓 All Mental Blocks Have Been Removed", btn:"⚡ Continue Evolution" },
 };
-const unlockAfter = { 0:"mult", 4:"future", 7:"faith", 9:"home", 10:"car", 11:"family", 12:"health", 13:"abundance", 14:"boost", 15:"blocks" };
+const unlockAfter = { 0:"mult", 4:"faith", 6:"blocks" };
 
-const CLIPS = { entrance:'v1', affirm:'v2', q0:'v3', q1:'v4', q6:'v5', q9:'v6', q15:'v7', loading:'v8' };
+const CLIPS = { entrance:'v1', affirm:'v2', q0:'v3', q1:'v4', q4:'v5', loading:'v8' };
 ACH.blessing = { name:"Heavenly Blessing", img:"227/media/blessing.jpg" };
 const SACRED_AFTER = 3;
 const BLESS_BONUS = 7777;
 
 let current = 0, userName = "", balanceValue = 0;
 const answers = [], unlocked = [];
-let sacredDone = false;
+let sacredDone = true;   // "lost a loved one" step removed to keep it short
 
 const OFFER_URL = "https://sacredchantguide.site/1112";
 
@@ -342,7 +310,7 @@ document.addEventListener('focusin', e=>{
 document.addEventListener('focusout', ()=> setTimeout(()=>{ window.scrollTo(0,0); fixH(); }, 120));
 
 // ── SELF-HOSTED VIDEO MANAGEMENT ──
-const NEXT = { v1:['v2'], v2:['v3'], v3:['v4'], v4:['sky'], sky:['yes','no'], yes:['v5'], no:['v5'], v5:['v6'], v6:['v7'], v7:['v8'], v8:[] };
+const NEXT = { v1:['v2'], v2:['v3'], v3:['v4'], v4:['v5'], v5:['v8'], v8:[] };
 let activeKey = null, muted = false, playToken = 0;
 const mounted = {};
 
@@ -412,6 +380,8 @@ function playClip(key, done){
   const finish = ()=>{
     if(over || token !== playToken) return; over = true;
     clearTimeout(safety); clearInterval(poll);
+    if(activeKey === key) wrapOf(key).classList.remove('on');   // back to the idle loop
+    playIdle();
     waiting(false); done && done();
   };
 
@@ -461,6 +431,12 @@ function playClip(key, done){
     const d = isFinite(v.duration) && v.duration ? v.duration : 90;
     safety = setTimeout(finish, (d + 8) * 1000);
   })();
+}
+
+function playIdle(){
+  const iv = $('idleVid'); if(!iv) return;
+  iv.muted = true;
+  if(iv.paused) iv.play().catch(()=>{});
 }
 
 function show(id){
@@ -678,11 +654,13 @@ document.addEventListener('visibilitychange', ()=>{
   if(document.hidden) return;
   const v = videoOf(activeKey);
   if(v && v.paused && !v.ended && !(v.duration > 0 && v.currentTime >= v.duration - 0.25)) v.play().catch(()=>{});
+  playIdle();
 });
 
 preloadFirst();
 $('gateBtn').onclick = ()=>{
   $('gate').style.display = 'none';
+  playIdle();
   $('muteBtn').hidden = false;
   playClip(CLIPS.entrance, null);
 };
